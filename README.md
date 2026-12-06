@@ -15,7 +15,7 @@ Early development. The first implemented source is **PorcPubes**; other sources 
 - `Data/Scripts/Source/User/BushyBusiness/` - Papyrus sources.
 - `Data/Scripts/` - compiled `.pex` output.
 - `Data/MCM/Config/BushyBusiness/` - MCM `config.json` + defaults.
-- `Data/BushyBusiness.esp` - plugin (planned; created in xEdit).
+- `Data/RD_BushyBusiness.esp` - ESL-flagged ESP plugin (light plugin; created in xEdit).
 - `tools/build.ps1` - compiles against the CK-free workbench.
 - `tools/data/porcpubes_playlist.json` - PorcPubes source-of-truth playlist.
 

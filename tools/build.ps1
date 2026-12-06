@@ -25,10 +25,11 @@ New-Item -ItemType Directory -Force $out | Out-Null
 
 # Base is required. DLC sources are included in case a script imports them.
 $imports = @(
+    (Join-Path $GameScripts "F4SE"),
     (Join-Path $GameScripts "Base"),
     $src
 ) + (Get-ChildItem $GameScripts -Directory |
-        Where-Object { $_.Name -notin @("Base", "User") } |
+        Where-Object { $_.Name -notin @("Base", "User", "F4SE") } |
         ForEach-Object { $_.FullName })
 
 $importPath = $imports -join ';'
@@ -38,10 +39,15 @@ $scripts = @(Get-ChildItem $src -Filter *.psc -File)
 if ($scripts.Count -eq 0) { throw "No .psc files in $src" }
 
 $failed = 0
-foreach ($s in $scripts) {
-    Write-Host "Compiling $($s.Name)..."
-    & $compiler $s.FullName -f="$flags" -i="$importPath" -o="$out" @extra
-    if ($LASTEXITCODE -ne 0) { $failed++ }
+Push-Location $src
+try {
+    foreach ($s in $scripts) {
+        Write-Host "Compiling $($s.Name)..."
+        & $compiler $s.Name -f="$flags" -i="$importPath" -o="$out" @extra
+        if ($LASTEXITCODE -ne 0) { $failed++ }
+    }
+} finally {
+    Pop-Location
 }
 
 if ($failed -gt 0) { throw "$failed script(s) failed to compile" }

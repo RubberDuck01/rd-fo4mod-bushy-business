@@ -1,0 +1,100 @@
+{
+  "modName": "BushyBusiness",
+  "displayName": "Bushy Business",
+  "minMcmVersion": 6,
+  "pluginRequirements": ["RD_BushyBusiness.esp"],
+  "content": [
+    { "type": "spacer", "numLines": 2 },
+    {
+      "text": "<p align='center'><b><font size='50'>Bushy Business</font></b></p>",
+      "html": true,
+      "type": "text"
+    },
+    {
+      "text": "<p align='center'><font size='24'>Configurable pubic-hair growth</font></p>",
+      "html": true,
+      "type": "text"
+    },
+    { "type": "spacer" }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "Growth",
+      "content": [
+        {
+          "text": "<p align='center'><b><font size='24'>Growth</font></b></p>",
+          "html": true,
+          "type": "text"
+        },
+        { "type": "spacer" },
+        {
+          "id": "bEnable:Growth",
+          "text": "Enable Growth",
+          "help": "Toggles the growth timer. Disabling does not remove the current style.",
+          "type": "switcher",
+          "valueOptions": { "sourceType": "ModSettingBool" }
+        },
+        {
+          "id": "iSource:Growth",
+          "text": "Pubic Hair Source",
+          "help": "PorcPubes colour set. All three use the same 19 styles; only the tint differs.",
+          "type": "dropdown",
+          "valueOptions": {
+            "options": [
+              "PorcPubes (Blonde)",
+              "PorcPubes (Brunette)",
+              "PorcPubes (Ginger)"
+            ],
+            "sourceType": "ModSettingInt"
+          }
+        },
+        {
+          "id": "iHoursPerStep:Growth",
+          "text": "Hours Per Step",
+          "help": "In-game hours between growth steps. 19 steps total.",
+          "type": "slider",
+          "valueOptions": {
+            "min": 1,
+            "max": 168,
+            "step": 1,
+            "sourceType": "ModSettingInt"
+          }
+        },
+        {
+          "id": "bNotify:Growth",
+          "text": "Notifications",
+          "help": "Show a notification when the style changes.",
+          "type": "switcher",
+          "valueOptions": { "sourceType": "ModSettingBool" }
+        },
+        { "type": "spacer" },
+        {
+          "text": "Actions",
+          "type": "section"
+        },
+        {
+          "text": "Grow Now",
+          "help": "Advance one step immediately and restart the timer.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "GrowNow"
+          }
+        },
+        {
+          "text": "Reset Growth",
+          "help": "Remove the current PorcPubes overlay and return to step 0.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "ResetGrowth"
+          }
+        }
+      ]
+    }
+  ]
+}
