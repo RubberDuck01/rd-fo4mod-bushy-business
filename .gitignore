@@ -424,3 +424,26 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# --- Bushy Business / Fallout 4 mod ---
+# Local build/staging output
+build/
+dist/
+*.7z
+*.zip
+
+# Reference material and toolchain (kept outside the repo anyway)
+reference/
+_reference/
+vendor/
+
+# Local Python/scratch
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local logs/backups
+*.log
+*.bak
+*.tmp

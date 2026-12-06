@@ -1,0 +1,48 @@
+[CmdletBinding()]
+param(
+    [string]$Workbench = "E:\Workbench\Fallout4-Modding",
+    [string]$GameScripts = "",
+    [switch]$Release
+)
+
+$ErrorActionPreference = "Stop"
+
+$repo = Split-Path -Parent $PSScriptRoot
+$src  = Join-Path $repo "Data\Scripts\Source\User\BushyBusiness"
+$out  = Join-Path $repo "Data\Scripts"
+
+if (-not $GameScripts) { $GameScripts = Join-Path $Workbench "game-scripts" }
+
+$compiler = Join-Path $Workbench "tools\Papyrus Compiler\PapyrusCompiler.exe"
+$flags    = Join-Path $GameScripts "Base\Institute_Papyrus_Flags.flg"
+
+foreach ($p in @($compiler, $flags)) {
+    if (-not (Test-Path $p)) { throw "Missing toolchain file: $p" }
+}
+if (-not (Test-Path $src)) { throw "Missing source folder: $src" }
+
+New-Item -ItemType Directory -Force $out | Out-Null
+
+# Base is required. DLC sources are included in case a script imports them.
+$imports = @(
+    (Join-Path $GameScripts "Base"),
+    $src
+) + (Get-ChildItem $GameScripts -Directory |
+        Where-Object { $_.Name -notin @("Base", "User") } |
+        ForEach-Object { $_.FullName })
+
+$importPath = $imports -join ';'
+$extra = if ($Release) { @("-op", "-r", "-final") } else { @() }
+
+$scripts = @(Get-ChildItem $src -Filter *.psc -File)
+if ($scripts.Count -eq 0) { throw "No .psc files in $src" }
+
+$failed = 0
+foreach ($s in $scripts) {
+    Write-Host "Compiling $($s.Name)..."
+    & $compiler $s.FullName -f="$flags" -i="$importPath" -o="$out" @extra
+    if ($LASTEXITCODE -ne 0) { $failed++ }
+}
+
+if ($failed -gt 0) { throw "$failed script(s) failed to compile" }
+Write-Host "Compiled $($scripts.Count) script(s) to $out"
