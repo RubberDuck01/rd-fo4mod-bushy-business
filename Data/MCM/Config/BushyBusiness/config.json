@@ -93,6 +93,17 @@
             "scriptName": "BBS_MainQuest",
             "function": "ResetGrowth"
           }
+        },
+        {
+          "text": "Give OneTrimmer",
+          "help": "Adds one OneTrimmer to your inventory if you don't have one.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "GiveTrimmer"
+          }
         }
       ]
     }

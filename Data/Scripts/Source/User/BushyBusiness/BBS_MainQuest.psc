@@ -11,6 +11,11 @@ Group Constants
     Int Property MAX_STEPS = 19 AutoReadOnly
 EndGroup
 
+Group ModAssets
+    Message Property OneTrimmerMenu Auto Const Mandatory
+    Potion Property OneTrimmerPotion Auto Const Mandatory
+EndGroup
+
 Int step = 0
 Int uid = -1
 Int sourceIndex = 0
@@ -30,6 +35,7 @@ Event OnQuestInit()
     InitData()
     ReadSettings()
     uid = -1
+    GiveTrimmer()
     StartGrowthTimer()
 EndEvent
 
@@ -248,6 +254,94 @@ Function ReadSettings()
     If hoursPerStep < 1
         hoursPerStep = 24
     EndIf
+EndFunction
+
+Function GiveTrimmer()
+    Actor p = Game.GetPlayer()
+    If p == None || OneTrimmerPotion == None
+        Return
+    EndIf
+    If p.GetItemCount(OneTrimmerPotion) == 0
+        p.AddItem(OneTrimmerPotion, 1, True)
+    EndIf
+EndFunction
+
+Function ShowTrimmerMenu()
+    Actor p = Game.GetPlayer()
+    If p == None || p.GetActorBase().GetSex() != 1 || OneTrimmerMenu == None
+        Return
+    EndIf
+
+    If step <= 0
+        Debug.MessageBox("OneTrimmer\n\nYou're already smooth - nothing to trim.")
+        Return
+    EndIf
+
+    Debug.MessageBox("OneTrimmer\n\nRight now: " + DescribeStep(step) + ".\n\nHow much are we taking off?")
+    Int choice = OneTrimmerMenu.Show()
+    If choice == 0
+        ShaveSteps(1)
+    ElseIf choice == 1
+        ShaveSteps(3)
+    ElseIf choice == 2
+        ShaveSteps(6)
+    ElseIf choice == 3
+        ShaveAll()
+    EndIf
+EndFunction
+
+Function ShaveSteps(Int n)
+    If n <= 0
+        Return
+    EndIf
+    step -= n
+    If step < 0
+        step = 0
+    EndIf
+    ApplyCurrentStep()
+    StartGrowthTimer()
+    If step <= 0
+        Notify("Clean shave")
+    Else
+        Notify("Now: " + DescribeStep(step))
+    EndIf
+EndFunction
+
+Function ShaveAll()
+    step = 0
+    ApplyCurrentStep()
+    StartGrowthTimer()
+    Notify("Clean shave")
+EndFunction
+
+String Function DescribeStep(Int s)
+    If s <= 0
+        Return "smooth"
+    EndIf
+    Int maxSteps = GetStepCount()
+    If maxSteps <= 0
+        Return "unknown"
+    EndIf
+    Float ratio = (s as Float) / (maxSteps as Float)
+    If ratio <= 0.2
+        Return "just stubble"
+    ElseIf ratio <= 0.4
+        Return "neat and short"
+    ElseIf ratio <= 0.6
+        Return "a decent patch"
+    ElseIf ratio <= 0.8
+        Return "natural"
+    EndIf
+    Return "proper bushy"
+EndFunction
+
+Int Function GetStepCount()
+    InitData()
+    String[] list = GetSelectedList()
+    If list == None
+        Return 0
+    EndIf
+    Return list.Length
 EndFunction
 
 Function Notify(String s)
