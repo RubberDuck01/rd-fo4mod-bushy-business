@@ -17,6 +17,7 @@ Int sourceIndex = 0
 Bool bEnable = True
 Int hoursPerStep = 24
 Bool bNotify = True
+Float growthDeadline = 0.0
 
 String[] blond
 String[] brun
@@ -42,7 +43,7 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     Debug.Trace("BushyBusiness: player load")
     InitData()
     ReadSettings()
-    StartGrowthTimer()
+    ResumeGrowthTimer()
 EndEvent
 
 Event OnTimerGameTime(Int aiTimerId)
@@ -191,7 +192,32 @@ EndFunction
 Function StartGrowthTimer()
     CancelTimerGameTime(GROWTH_TIMER)
     If bEnable && hoursPerStep > 0 && step < MAX_STEPS
+        growthDeadline = Utility.GetCurrentGameTime() + ((hoursPerStep as Float) / 24.0)
         StartTimerGameTime(hoursPerStep as Float, GROWTH_TIMER)
+    Else
+        growthDeadline = 0.0
+    EndIf
+EndFunction
+
+Function ResumeGrowthTimer()
+    CancelTimerGameTime(GROWTH_TIMER)
+    If !bEnable || hoursPerStep <= 0 || step >= MAX_STEPS
+        Return
+    EndIf
+
+    If growthDeadline <= 0.0
+        StartGrowthTimer()
+        Return
+    EndIf
+
+    Float remaining = (growthDeadline - Utility.GetCurrentGameTime()) * 24.0
+    If remaining <= 0.0
+        GrowNow()
+    Else
+        If remaining > (hoursPerStep as Float)
+            remaining = hoursPerStep as Float
+        EndIf
+        StartTimerGameTime(remaining, GROWTH_TIMER)
     EndIf
 EndFunction
 
