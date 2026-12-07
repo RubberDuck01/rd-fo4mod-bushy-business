@@ -37,13 +37,14 @@
         {
           "id": "iSource:Growth",
           "text": "Pubic Hair Source",
-          "help": "PorcPubes colour set. All three use the same 19 styles; only the tint differs.",
+          "help": "Selects the overlay pack. PorcPubes has three tints of the same 19 styles; Pubes Forever has 15 styles.",
           "type": "dropdown",
           "valueOptions": {
             "options": [
               "PorcPubes (Blonde)",
               "PorcPubes (Brunette)",
-              "PorcPubes (Ginger)"
+              "PorcPubes (Ginger)",
+              "Pubes Forever"
             ],
             "sourceType": "ModSettingInt"
           }
@@ -51,7 +52,7 @@
         {
           "id": "iHoursPerStep:Growth",
           "text": "Hours Per Step",
-          "help": "In-game hours between growth steps. 19 steps total.",
+          "help": "In-game hours between growth steps. Step counts differ per source (PorcPubes 19, Pubes Forever 15).",
           "type": "slider",
           "valueOptions": {
             "min": 1,
@@ -60,13 +61,6 @@
             "sourceType": "ModSettingInt"
           }
         },
-        {
-          "id": "bNotify:Growth",
-          "text": "Notifications",
-          "help": "Show a notification when the style changes.",
-          "type": "switcher",
-          "valueOptions": { "sourceType": "ModSettingBool" }
-        },
         { "type": "spacer" },
         {
           "text": "Actions",
@@ -74,7 +68,7 @@
         },
         {
           "text": "Grow Now",
-          "help": "Advance one step immediately and restart the timer.",
+          "help": "Advance one style and restart the timer.",
           "type": "button",
           "action": {
             "type": "CallFunction",
@@ -84,8 +78,19 @@
           }
         },
         {
+          "text": "Quick Start",
+          "help": "Adopts a recognised existing style from any supported pack (mapped by percentage), or picks a random style if none is found.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "QuickStart"
+          }
+        },
+        {
           "text": "Reset Growth",
-          "help": "Remove the current PorcPubes overlay and return to step 0.",
+          "help": "Remove the current overlay and return to step 0.",
           "type": "button",
           "action": {
             "type": "CallFunction",
@@ -93,6 +98,26 @@
             "scriptName": "BBS_MainQuest",
             "function": "ResetGrowth"
           }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Trimmer",
+      "content": [
+        {
+          "text": "<p align='center'><b><font size='24'>Trimmer</font></b></p>",
+          "html": true,
+          "type": "text"
+        },
+        {
+          "text": "The OneTrimmer is a reusable tool. Trimming runs on fusion cells; a clean shave may also need the right supplies.",
+          "html": false,
+          "type": "text"
+        },
+        { "type": "spacer" },
+        {
+          "text": "Item",
+          "type": "section"
         },
         {
           "text": "Give OneTrimmer",
@@ -103,6 +128,107 @@
             "form": "RD_BushyBusiness.esp|800",
             "scriptName": "BBS_MainQuest",
             "function": "GiveTrimmer"
+          }
+        },
+        { "type": "spacer" },
+        {
+          "text": "Settings",
+          "type": "section"
+        },
+        {
+          "id": "iBatteryCost:Trimmer",
+          "text": "Fusion Cells per Level",
+          "help": "Fusion cells consumed per growth level trimmed. 0 makes trimming free.",
+          "type": "slider",
+          "valueOptions": {
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "sourceType": "ModSettingInt"
+          }
+        },
+        {
+          "id": "bShaveItem:Trimmer",
+          "text": "Require cooking oil for Clean shave",
+          "help": "Clean shave needs 1 Cooking oil in inventory. It is consumed on use.",
+          "type": "switcher",
+          "valueOptions": { "sourceType": "ModSettingBool" }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Debug",
+      "content": [
+        {
+          "text": "<p align='center'><b><font size='24'>Debug</font></b></p>",
+          "html": true,
+          "type": "text"
+        },
+        {
+          "text": "Debug tools - these change the current style immediately.",
+          "html": false,
+          "type": "text"
+        },
+        { "type": "spacer" },
+        {
+          "id": "bNotify:Debug",
+          "text": "Notifications",
+          "help": "Show a notification whenever the style changes, including manual changes.",
+          "type": "switcher",
+          "valueOptions": { "sourceType": "ModSettingBool" }
+        },
+        { "type": "spacer" },
+        {
+          "text": "Style",
+          "type": "section"
+        },
+        {
+          "text": "Previous Style",
+          "help": "Step back one style in the selected pack. Stops at smooth.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "DebugPrev"
+          }
+        },
+        {
+          "text": "Next Style",
+          "help": "Step forward one style. Stops at the final style of the pack.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "DebugNext"
+          }
+        },
+        {
+          "text": "Show Status",
+          "help": "Print the current pack, style, overlay template, and time until the next change.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "ShowStatus"
+          }
+        },
+        { "type": "spacer" },
+        {
+          "text": "Maintenance",
+          "type": "section"
+        },
+        {
+          "text": "Uninstall / Clean Up",
+          "help": "Removes this mod's overlays and the OneTrimmer, then stops growth. Save afterwards, then remove the plugin.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "Uninstall"
           }
         }
       ]

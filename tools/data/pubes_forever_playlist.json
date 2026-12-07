@@ -1,0 +1,52 @@
+{
+  "id": "pubes_forever",
+  "source": "Pubes Forever",
+  "plugin": "lnrLMFO4AllInOne-PubesForeverOverlays.esl",
+  "growth_shortest_to_longest": [
+    "AncientKane_Trimmed10",
+    "AncientKane_Trimmed09",
+    "AncientKane_Trimmed08",
+    "AncientKane_Trimmed07",
+    "AncientKane_Trimmed02",
+    "AncientKane_Classic01",
+    "AncientKane_Classic04",
+    "AncientKane_Classic02",
+    "AncientKane_Classic05",
+    "AncientKane_Classic03",
+    "AncientKane_SuperHairy01",
+    "AncientKane_SuperHairy02",
+    "AncientKane_SuperHairy03",
+    "AncientKane_SuperHairy04",
+    "AncientKane_SuperHairy05"
+  ],
+  "excluded_from_growth": [
+    "AncientKane_Trimmed01",
+    "AncientKane_Trimmed03",
+    "AncientKane_Trimmed04",
+    "AncientKane_Trimmed05",
+    "AncientKane_Trimmed06"
+  ],
+  "known": [
+    "AncientKane_Trimmed01",
+    "AncientKane_Trimmed02",
+    "AncientKane_Trimmed03",
+    "AncientKane_Trimmed04",
+    "AncientKane_Trimmed05",
+    "AncientKane_Trimmed06",
+    "AncientKane_Trimmed07",
+    "AncientKane_Trimmed08",
+    "AncientKane_Trimmed09",
+    "AncientKane_Trimmed10",
+    "AncientKane_Classic01",
+    "AncientKane_Classic02",
+    "AncientKane_Classic03",
+    "AncientKane_Classic04",
+    "AncientKane_Classic05",
+    "AncientKane_SuperHairy01",
+    "AncientKane_SuperHairy02",
+    "AncientKane_SuperHairy03",
+    "AncientKane_SuperHairy04",
+    "AncientKane_SuperHairy05"
+  ],
+  "notes": "All 20 AncientKane overlays are known so they can be cleared. Growth order derived from Assimilation's pLength metadata and revised on contact sheets: the five stylised patterns (Trimmed01/03/04/05/06) are excluded from growth, and Classic01/04 plus Classic03/05 are swapped so alpha coverage strictly increases."
+}
