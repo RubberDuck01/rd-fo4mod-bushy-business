@@ -510,20 +510,20 @@ Function ShowTrimmerMenu()
     EndIf
 
     If pendingTarget >= 0
-        Debug.Notification("I'm already trimming.")
+        Debug.Notification("No rush, I'm already trimming.")
         Return
     EndIf
 
     String head = "=== OneTrimmer by Red Star Ltd. ===\n\"Time to tend the garden!\"\n\n"
 
     If step <= 0
-        Debug.MessageBox(head + "Nothing to trim - you're already smooth.")
+        Debug.MessageBox(head + "Nothing to trim - it's already as smooth as it gets!")
         Return
     EndIf
 
     Ammo cellForm = GetFusionCell()
     Form shaveItem = GetShaveItem()
-    String status = head + "My pubic hair growth: " + DescribeStep(step) + " (" + Percent() + "%)"
+    String status = head + "My current pubic hair status: " + DescribeStep(step) + " (" + Percent() + "%)"
     If batteryCost > 0 && cellForm != None
         status = status + "\nCharge: " + FusionCells(p.GetItemCount(cellForm))
     EndIf
@@ -555,13 +555,13 @@ Function ShowTrimmerMenu()
     EndIf
 
     If target >= step
-        Debug.MessageBox(head + "That's already as short as it gets. Use Clean shave to take it all off.")
+        Debug.MessageBox(head + "If I shave more, I will cut and hurt myself. To really shave it all off, I should perform a clean shave.")
         Return
     EndIf
 
     If choice == 3 && bShaveItem && shaveItem != None
         If p.GetItemCount(shaveItem) == 0
-            Debug.MessageBox(head + "To perform a clean shave, I will need to find some " + shaveItem.GetName() + ". It should make everything glide easily. (For shaving purposes, obviously.)")
+            Debug.MessageBox(head + "To perform a clean shave, I will need to find some " + shaveItem.GetName() + ". It should make everything glide easily. (Am I still thinking about shaving...? Or something else...?)")
             Return
         EndIf
     EndIf
@@ -627,7 +627,7 @@ EndFunction
 
 String Function DescribeStep(Int s)
     If s <= 0
-        Return "smooth"
+        Return "smooth and bare"
     EndIf
     Int maxSteps = GetStepCount()
     If maxSteps <= 0
@@ -643,7 +643,7 @@ String Function DescribeStep(Int s)
     ElseIf ratio <= 0.8
         Return "natural"
     EndIf
-    Return "proper bushy"
+    Return "properly bushy"
 EndFunction
 
 Int Function GetStepCount()
@@ -765,7 +765,7 @@ Function ShowStatus()
         If hours <= 0.0
             sTimer = "due now"
         Else
-            sTimer = "in " + (hours as Int) + "h"
+            sTimer = (hours as Int) + "h"
         EndIf
     EndIf
 
@@ -773,7 +773,7 @@ Function ShowStatus()
     msg += "Pack: " + BBS_SourceData.Name(sourceIndex) + "\n"
     msg += "Style: " + step + "/" + maxSteps + " (" + Percent() + "%)\n"
     msg += "Template: " + template + "\n"
-    msg += "Next: " + sTimer + "\n\n"
+    msg += "Next growth in: " + sTimer + "\n\n"
     msg += "Player events: " + EventsState()
     Debug.MessageBox(msg)
 EndFunction
@@ -803,7 +803,7 @@ Function Uninstall()
     growthDeadline = 0.0
     bUninstalled = True
 
-    Debug.MessageBox("=== Rubber Duck's Bushy Business ===\nUninstallation finished. Save your game, then remove RD_BushyBusiness.esp from your load order.")
+    Debug.MessageBox("=== Rubber Duck's Bushy Business v" + MOD_VERSION_TEXT + " ===\nUninstallation finished. Save your game, then remove RD_BushyBusiness.esp from your load order.")
 EndFunction
 
 Int Function Percent()
@@ -846,12 +846,12 @@ String[] Function BandLines(Int band)
     ElseIf band == 1
         String[] b1 = new String[3]
         b1[0] = "Uggh! My pubic area is getting itchy!"
-        b1[1] = "Something's definitely growing down there..."
+        b1[1] = "I feel the tiny hairs growing..."
         b1[2] = "Just a bit of stubble. Barely worth noticing."
         Return b1
     ElseIf band == 2
         String[] b2 = new String[3]
-        b2[0] = "Hey, there's actually something down there now."
+        b2[0] = "Hey, there's actually something down there now!"
         b2[1] = "Neat and short. I could live with this."
         b2[2] = "It's starting to look intentional."
         Return b2
@@ -863,22 +863,22 @@ String[] Function BandLines(Int band)
         Return b3
     ElseIf band == 4
         String[] b4 = new String[3]
-        b4[0] = "This is getting... substantial."
-        b4[1] = "Natural look achieved. Maybe a bit too natural."
-        b4[2] = "The garden is filling in nicely."
+        b4[0] = "Uhh... This is getting... substantial."
+        b4[1] = "Natural look achieved! Or maybe a bit too natural..?"
+        b4[2] = "The garden is filling in quite nicely."
         Return b4
     ElseIf band == 5
         String[] b5 = new String[3]
         b5[0] = "I should probably shave this jungle that I have down there..."
         b5[1] = "This is approaching rainforest territory."
-        b5[2] = "Scissors are starting to look tempting."
+        b5[2] = "That trimmer is starting to look tempting...."
         Return b5
     EndIf
 
     String[] b6 = new String[3]
-    b6[0] = "Yeah, I should definitely shave now..."
+    b6[0] = "Yeah, I should definitely shave now... Or do I?"
     b6[1] = "Full jungle. I can't even see the ground anymore."
-    b6[2] = "Peak bush. Nothing left to grow."
+    b6[2] = "Peak bush achieved! Now, do I leave it... Or shave it?"
     Return b6
 EndFunction
 

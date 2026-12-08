@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RD Bushy Business - In-game strings</title>
+<style>
+  :root {
+    --bg: #050d08;
+    --panel: #08150d;
+    --line: #1d5c37;
+    --line-soft: #16452a;
+    --green: #7dffb0;
+    --green-bright: #b6ffd4;
+    --green-dim: #5aa377;
+    --green-dark: #0f3a22;
+    --amber: #ffd479;
+    --amber-dim: #8a6f33;
+    --badge: #0c2a19;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 640px at 50% -10%, #0c2416 0%, #050d08 55%, #020604 100%);
+    color: var(--green);
+    font-family: Consolas, "Lucida Console", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 26px 22px 80px;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; position: relative; }
+  header.top {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(10,30,18,.92), rgba(4,12,7,.96));
+    padding: 18px 22px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 60px rgba(0,255,110,.06) inset;
+  }
+  .title {
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--green-bright);
+    text-transform: uppercase;
+    text-shadow: 0 0 14px rgba(125,255,176,.30);
+    margin: 0;
+  }
+  .sub { color: var(--green-dim); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tools input[type=search] {
+    background: #040b06;
+    border: 1px solid var(--line);
+    color: var(--green-bright);
+    font: inherit;
+    padding: 7px 10px;
+    min-width: 250px;
+    outline: none;
+  }
+  .tools input[type=search]:focus { border-color: #2cff83; box-shadow: 0 0 0 1px #2cff8333; }
+  .badge {
+    border: 1px solid var(--line);
+    padding: 3px 9px;
+    letter-spacing: 1px;
+    color: var(--green);
+    background: var(--badge);
+    white-space: nowrap;
+  }
+  .badge.amber { color: var(--amber); border-color: var(--amber-dim); }
+  .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); margin-top: 18px; }
+  nav {
+    border: 1px solid var(--line);
+    border-right: 0;
+    background: rgba(0,0,0,.20);
+    padding: 10px 0;
+    align-self: start;
+    position: sticky;
+    top: 12px;
+  }
+  nav a {
+    display: block;
+    padding: 8px 16px;
+    color: var(--green-dim);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(29,92,55,.30);
+  }
+  nav a:hover { color: var(--green-bright); background: rgba(125,255,176,.04); }
+  nav .navfoot { padding: 12px 16px; color: var(--green-dim); font-size: 11px; line-height: 1.6; text-transform: none; letter-spacing: 0; }
+  main { border: 1px solid var(--line); background: rgba(6,16,10,.55); padding: 6px 20px 26px; min-width: 0; }
+  section { padding: 18px 0 6px; scroll-margin-top: 14px; }
+  section + section { border-top: 1px solid var(--line-soft); }
+  h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    font-weight: 600;
+  }
+  .note { color: var(--green-dim); font-size: 12px; margin: 0 0 12px; max-width: 90ch; }
+  .msg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+    border: 1px solid var(--line-soft);
+    background: #040b07;
+    padding: 10px 12px;
+    margin: 8px 0;
+  }
+  .msg .meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    padding: 1px 7px;
+    color: var(--green-dim);
+  }
+  .tag.script { color: #8fd6ff; border-color: #2b5c78; }
+  .tag.plugin { color: var(--amber); border-color: var(--amber-dim); }
+  .tag.mcm    { color: #d7a8ff; border-color: #5a3d78; }
+  .where { color: var(--green-dim); font-size: 11px; }
+  .label { color: var(--green); font-size: 12px; }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--green-bright);
+    font: inherit;
+  }
+  pre .ph { color: var(--amber); background: rgba(255,212,121,.10); padding: 0 3px; border-radius: 2px; }
+  pre .dim { color: var(--green-dim); }
+  .copy {
+    all: unset;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    color: var(--green-dim);
+    padding: 4px 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .copy:hover { color: var(--green-bright); border-color: #2cff83; }
+  .copy.done { color: #04120a; background: #7dffb0; border-color: #7dffb0; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  th { color: var(--green-bright); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 11px; }
+  td { color: var(--green); }
+  code, .mono { color: var(--green-bright); }
+  a.inline { color: #8fd6ff; }
+  .hidden { display: none !important; }
+  .empty { color: var(--green-dim); padding: 12px 0; display: none; }
+  .footer { color: var(--green-dim); font-size: 11px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="title">RD Bushy Business</h1>
+      <div class="sub">In-game message sheet &middot; Glory to the bush!</div>
+    </div>
+    <div class="tools">
+      <input type="search" id="filter" placeholder="filter strings... (e.g. trimmer, garden, shave)">
+      <span class="badge" id="count">0 strings</span>
+      <span class="badge amber">v1.0.0</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav>
+      <a href="#trimmer-boxes">Trimmer boxes</a>
+      <a href="#trimmer-notes">Trimmer notifications</a>
+      <a href="#trimmer-plugin">Prompt + menu</a>
+      <a href="#growth-flavour">Growth flavour</a>
+      <a href="#growth-words">Style descriptions</a>
+      <a href="#system">System messages</a>
+      <a href="#status-box">Status box</a>
+      <a href="#uninstall">Uninstall box</a>
+      <a href="#sources">Where to edit</a>
+      <div class="navfoot">
+        Strings are copied verbatim from the current build.<br><br>
+        <span class="mono">Script</span> = Papyrus, rebuild required.<br>
+        <span class="mono">Plugin</span> = MESG/MISC record, xEdit.<br>
+        <span class="mono">MCM</span> = config.json.
+      </div>
+    </nav>
+
+    <main>
+      <section id="trimmer-boxes">
+        <h2>Trimmer message boxes</h2>
+        <p class="note">Every trimmer box starts with the same header, then one of the bodies below. The status box is shown first when the trimmer opens; the others are shown when an action is blocked.</p>
+
+        <div class="msg" data-text="trimmer header red star time to tend the garden">
+          <div>
+            <div class="meta"><span class="label">Shared header</span><span class="tag script">script</span><span class="where">ShowTrimmerMenu()</span></div>
+            <pre>=== OneTrimmer by Red Star Ltd. ===
+"Time to tend the garden!"</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="status current pubic hair status describe percent charge fusion cells">
+          <div>
+            <div class="meta"><span class="label">Status (opening box)</span><span class="tag script">script</span><span class="where">ShowTrimmerMenu()</span></div>
+            <pre>My current pubic hair status: <span class="ph">&lt;describe&gt;</span> (<span class="ph">&lt;pct&gt;</span>%)
+Charge: <span class="ph">&lt;n&gt;</span> fusion cells   <span class="dim">&lt;- only when the battery cost setting &gt; 0</span></pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="nothing to trim already as smooth as it gets">
+          <div>
+            <div class="meta"><span class="label">Already smooth</span><span class="tag script">script</span><span class="where">ShowTrimmerMenu()</span></div>
+            <pre>Nothing to trim - it's already as smooth as it gets!</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="shave more cut hurt myself clean shave">
+          <div>
+            <div class="meta"><span class="label">Already shortest</span><span class="tag script">script</span><span class="where">ShowTrimmerMenu()</span></div>
+            <pre>If I shave more, I will cut and hurt myself. To really shave it all off, I should perform a clean shave.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="clean shave cooking oil glide shaving thinking something else">
+          <div>
+            <div class="meta"><span class="label">Clean shave without oil</span><span class="tag script">script</span><span class="where">ShowTrimmerMenu()</span></div>
+            <pre>To perform a clean shave, I will need to find some <span class="ph">&lt;Cooking Oil&gt;</span>. It should make everything glide easily. (Am I still thinking about shaving...? Or something else...?)</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="trimmer doesnt work need fusion cells">
+          <div>
+            <div class="meta"><span class="label">Not enough fusion cells</span><span class="tag script">script</span><span class="where">ShowTrimmerMenu()</span></div>
+            <pre>The trimmer doesn't work. I need <span class="ph">&lt;n&gt;</span> fusion cells for it.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+      </section>
+
+      <section id="trimmer-notes">
+        <h2>Trimmer notifications</h2>
+        <p class="note">Shown as corner notifications. Start and end lines are picked at random.</p>
+
+        <div class="msg" data-text="no rush already trimming">
+          <div>
+            <div class="meta"><span class="label">Already trimming</span><span class="tag script">script</span><span class="where">ShowTrimmerMenu()</span></div>
+            <pre>No rush, I'm already trimming.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="trim start lines cut myself steady hands little off the top garden disaster">
+          <div>
+            <div class="meta"><span class="label">Trim start (random of 5)</span><span class="tag script">script</span><span class="where">TrimStartLine()</span></div>
+            <pre>Hopefully I don't cut myself...
+Steady hands, steady hands...
+Just a little off the top... and the sides... maybe everything?
+Heh, time to go, sweet little garden of mine...
+This is either going to look great or be a disaster...</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="trim end lines fresh breathe smooth garden under control not bad">
+          <div>
+            <div class="meta"><span class="label">Trim end (random of 5)</span><span class="tag script">script</span><span class="where">TrimEndLine()</span></div>
+            <pre>Yay, it feels fresh!
+Sweet! I feel like my lower half can breathe again!
+Yeah, it's smooth. Very smooth!
+Whew! The garden is under control! For now...
+Huh, not bad. Not bad at all!</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+      </section>
+
+      <section id="trimmer-plugin">
+        <h2>Prompt + menu (plugin strings)</h2>
+        <p class="note">These live in the plugin records, not the script. Menu buttons are matched by position: 0-3 are actions, 4 cancels.</p>
+
+        <div class="msg" data-text="item name one trimmer misc">
+          <div>
+            <div class="meta"><span class="label">Item name</span><span class="tag plugin">plugin</span><span class="where">MISC 0x01000804</span></div>
+            <pre>(RD) OneTrimmer</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="prompt time for a shave yes power on not yet">
+          <div>
+            <div class="meta"><span class="label">Pickup prompt</span><span class="tag plugin">plugin</span><span class="where">MESG 0x01000802</span></div>
+            <pre>Body:  Time for a shave?
+Button: Yes, power on!
+Button: Not yet</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="menu how much should i shave off tidy it up take a bit off take a lot off clean shave take it all off changed my mind let it grow">
+          <div>
+            <div class="meta"><span class="label">Trim menu</span><span class="tag plugin">plugin</span><span class="where">MESG 0x01000801</span></div>
+            <pre>Body:  How much should I shave off?
+0:     Just tidy it up
+1:     Take a bit off
+2:     Take a lot off
+3:     Clean shave (take it all off)
+4:     I changed my mind - let it grow!</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+      </section>
+
+      <section id="growth-flavour">
+        <h2>Growth flavour notifications</h2>
+        <p class="note">One random line per growth step, with the current percentage appended as <span class="mono"> (NN%)</span>. Suppressed on trims; independent of the notifications toggle only for trim start/end.</p>
+
+        <div class="msg" data-text="0 band smoother billiard ball fresh daisy bare born">
+          <div>
+            <div class="meta"><span class="label">0%</span><span class="tag script">script</span><span class="where">BandLines(0)</span></div>
+            <pre>Smoother than a billiard ball down there.
+Not a single hair. Fresh as a daisy.
+Bare as the day I was born.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="1 20 band itchy growing stubble">
+          <div>
+            <div class="meta"><span class="label">1-20%</span><span class="tag script">script</span><span class="where">BandLines(1)</span></div>
+            <pre>Uggh! My pubic area is getting itchy!
+I feel the tiny hairs growing...
+Just a bit of stubble. Barely worth noticing.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="21 40 band something down there neat short intentional">
+          <div>
+            <div class="meta"><span class="label">21-40%</span><span class="tag script">script</span><span class="where">BandLines(2)</span></div>
+            <pre>Hey, there's actually something down there now!
+Neat and short. I could live with this.
+It's starting to look intentional.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="41 60 band bush shaping nicely decent patch trim halfway garden">
+          <div>
+            <div class="meta"><span class="label">41-60%</span><span class="tag script">script</span><span class="where">BandLines(3)</span></div>
+            <pre>Hey look! My bush is shaping up quite nicely!
+A decent patch now. Maybe time for a trim?
+Halfway there. The garden is coming along.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="61 80 band substantial natural too natural filling in">
+          <div>
+            <div class="meta"><span class="label">61-80%</span><span class="tag script">script</span><span class="where">BandLines(4)</span></div>
+            <pre>Uhh... This is getting... substantial.
+Natural look achieved! Or maybe a bit too natural..?
+The garden is filling in quite nicely.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="81 99 band jungle rainforest scissors tempting">
+          <div>
+            <div class="meta"><span class="label">81-99%</span><span class="tag script">script</span><span class="where">BandLines(5)</span></div>
+            <pre>I should probably shave this jungle that I have down there...
+This is approaching rainforest territory.
+That trimmer is starting to look tempting....</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="100 band definitely shave full jungle peak bush">
+          <div>
+            <div class="meta"><span class="label">100%</span><span class="tag script">script</span><span class="where">BandLines(6)</span></div>
+            <pre>Yeah, I should definitely shave now... Or do I?
+Full jungle. I can't even see the ground anymore.
+Peak bush achieved! Now, do I leave it... Or shave it?</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+      </section>
+
+      <section id="growth-words">
+        <h2>Style descriptions</h2>
+        <p class="note">Inserted into the trimmer status box as <span class="mono">&lt;describe&gt;</span>.</p>
+        <div class="msg" data-text="describe words smooth stubble neat short decent patch natural bushy unknown">
+          <div>
+            <div class="meta"><span class="label">DescribeStep()</span><span class="tag script">script</span><span class="where">BBS_MainQuest.psc</span></div>
+            <pre>smooth and bare
+just stubble
+neat and short
+a decent patch
+natural
+properly bushy
+unknown   <span class="dim">&lt;- fallback</span></pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+      </section>
+
+      <section id="system">
+        <h2>System messages</h2>
+        <p class="note">Mod-state notifications. Five of these are prefixed by <span class="mono">Notify()</span> with <span class="mono">Bushy Business: </span>.</p>
+
+        <div class="msg" data-text="pack is not installed">
+          <div>
+            <div class="meta"><span class="label">Source pack missing</span><span class="tag script">script</span><span class="where">Notify() / GrowNow / QuickStart</span></div>
+            <pre>Bushy Business: <span class="ph">&lt;pack&gt;</span> is not installed</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="already at the final style">
+          <div>
+            <div class="meta"><span class="label">Max growth reached</span><span class="tag script">script</span><span class="where">GrowNow()</span></div>
+            <pre>Bushy Business: Already at the final style</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="uninstalled re-enable growth first">
+          <div>
+            <div class="meta"><span class="label">Refresh while uninstalled</span><span class="tag script">script</span><span class="where">RefreshData()</span></div>
+            <pre>Bushy Business: Uninstalled - re-enable growth first.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="updated style refreshed">
+          <div>
+            <div class="meta"><span class="label">Mod version changed</span><span class="tag script">script</span><span class="where">Reconcile()</span></div>
+            <pre>Bushy Business: updated, style refreshed.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="data refreshed">
+          <div>
+            <div class="meta"><span class="label">Debug Refresh Data</span><span class="tag script">script</span><span class="where">RefreshData()</span></div>
+            <pre>Bushy Business: data refreshed.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+      </section>
+
+      <section id="status-box">
+        <h2>Debug status box</h2>
+        <p class="note">Clicking Show Current Status. <span class="mono">Next growth in</span> is one of: <span class="mono">Nh</span>, <span class="mono">due now</span>, <span class="mono">timer stopped</span>, <span class="mono">growth disabled</span>, <span class="mono">uninstalled</span>.</p>
+        <div class="msg" data-text="status box pack style template next player events">
+          <div>
+            <div class="meta"><span class="label">ShowCurrentStatus</span><span class="tag script">script</span><span class="where">ShowStatus()</span></div>
+            <pre>Bushy Business v<span class="ph">&lt;version&gt;</span>
+
+Pack: <span class="ph">&lt;pack&gt;</span>
+Style: <span class="ph">&lt;n&gt;</span>/<span class="ph">&lt;max&gt;</span> (<span class="ph">&lt;pct&gt;</span>%)
+Template: <span class="ph">&lt;overlay template&gt;</span>
+Next growth in: <span class="ph">&lt;time&gt;</span>
+
+Player events: <span class="ph">&lt;quest state&gt;</span>, <span class="ph">&lt;alias state&gt;</span></pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+      </section>
+
+      <section id="uninstall">
+        <h2>Uninstall box</h2>
+        <div class="msg" data-text="uninstall rubber ducks bushy business save load order">
+          <div>
+            <div class="meta"><span class="label">Prepare for mod removal</span><span class="tag script">script</span><span class="where">Uninstall()</span></div>
+            <pre>=== Rubber Duck's Bushy Business v<span class="ph">&lt;version&gt;</span> ===
+Uninstallation finished. Save your game, then remove RD_BushyBusiness.esp from your load order.</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+      </section>
+
+      <section id="sources">
+        <h2>Where to edit</h2>
+        <table>
+          <thead><tr><th>Group</th><th>Source</th><th>How to change</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Trimmer boxes, start/end lines, flavour, describe words, system messages, status box, uninstall</td>
+              <td><code>Data/Scripts/Source/User/BushyBusiness/BBS_MainQuest.psc</code></td>
+              <td>Edit the .psc, run <code>tools/build.ps1</code>, copy the .pex</td>
+            </tr>
+            <tr>
+              <td>Item name, pickup prompt, menu buttons</td>
+              <td><code>Data/RD_BushyBusiness.esp</code> &mdash; MISC <code>0x01000804</code>, MESG <code>0x01000802</code>, MESG <code>0x01000801</code></td>
+              <td>Edit in xEdit (plugin rebuild not needed for script changes)</td>
+            </tr>
+            <tr>
+              <td>MCM page labels and help text</td>
+              <td><code>Data/MCM/Config/BushyBusiness/config.json</code></td>
+              <td>Edit JSON; see the <a class="inline" href="mcm-preview.html">MCM preview</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <p class="empty" id="empty">No strings match that filter.</p>
+      <p class="footer">Placeholders in amber are filled at runtime. Debug <span class="mono">Trace</span> lines are not shown here.</p>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.msg'));
+  var filter = document.getElementById('filter');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+
+  function visibleText(row) {
+    var pre = row.querySelector('pre');
+    var meta = row.querySelector('.meta');
+    return ((row.getAttribute('data-text') || '') + ' ' + (pre ? pre.textContent : '') + ' ' + (meta ? meta.textContent : '')).toLowerCase();
+  }
+
+  function updateCount() {
+    var shown = rows.filter(function (r) { return !r.classList.contains('hidden'); }).length;
+    count.textContent = shown + ' / ' + rows.length + ' strings';
+    empty.style.display = shown === 0 ? 'block' : 'none';
+    document.querySelectorAll('main section').forEach(function (s) {
+      var any = s.querySelector('.msg:not(.hidden)');
+      s.style.display = (any || s.id === 'sources') ? '' : 'none';
+    });
+  }
+
+  filter.addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    rows.forEach(function (r) {
+      r.classList.toggle('hidden', q !== '' && visibleText(r).indexOf(q) === -1);
+    });
+    updateCount();
+  });
+
+  rows.forEach(function (r) {
+    var btn = r.querySelector('.copy');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var clone = r.querySelector('pre').cloneNode(true);
+      clone.querySelectorAll('.dim').forEach(function (n) { n.remove(); });
+      var text = clone.textContent;
+      var done = function () {
+        btn.textContent = 'copied';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'copy'; btn.classList.remove('done'); }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  updateCount();
+})();
+</script>
+</body>
+</html>
