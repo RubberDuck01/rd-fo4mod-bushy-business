@@ -1,17 +1,22 @@
 {
   "modName": "BushyBusiness",
-  "displayName": "Bushy Business",
+  "displayName": "RD Bushy Business",
   "minMcmVersion": 6,
   "pluginRequirements": ["RD_BushyBusiness.esp"],
   "content": [
     { "type": "spacer", "numLines": 2 },
     {
-      "text": "<p align='center'><b><font size='50'>Bushy Business</font></b></p>",
+      "text": "<p align='center'><b><font size='50'>RD Bushy Business</font></b></p>",
       "html": true,
       "type": "text"
     },
     {
-      "text": "<p align='center'><font size='24'>Configurable pubic-hair growth</font></p>",
+      "text": "<p align='center'><font size='24'>Glory to the bush!</font></p>",
+      "html": true,
+      "type": "text"
+    },
+    {
+      "text": "<p align='center'><font size='16' color='#888888'>Version 1.0.0</font></p>",
       "html": true,
       "type": "text"
     },
@@ -29,15 +34,15 @@
         { "type": "spacer" },
         {
           "id": "bEnable:Growth",
-          "text": "Enable Growth",
+          "text": "Enable Pubic Hair Growth",
           "help": "Toggles the growth timer. Disabling does not remove the current style.",
           "type": "switcher",
           "valueOptions": { "sourceType": "ModSettingBool" }
         },
         {
           "id": "iSource:Growth",
-          "text": "Pubic Hair Source",
-          "help": "Selects the overlay pack. PorcPubes has three tints of the same 19 styles; Pubes Forever has 15 styles.",
+          "text": "Pubic Hair Source Mod",
+          "help": "Which overlay mod you'd like pubic hair applied from. PorcPubes = 19 supported styles, 3 variants; Pubes Forever = 15 supported styles.",
           "type": "dropdown",
           "valueOptions": {
             "options": [
@@ -110,18 +115,18 @@
           "type": "text"
         },
         {
-          "text": "The OneTrimmer is a reusable tool. Trimming runs on fusion cells; a clean shave may also need the right supplies.",
+          "text": "The OneTrimmer is a state-of-the-art shaver developed by Red Star Ltd. It consumes fusion energy in the form of compact fusion cells. Red Star's OneTrimmer spares no hair, but due to its shaving power Red Star Ltd. strongly recommends applying shave-grade oils to the area you intend to shave beforehand. Red Star Ltd. is not responsible for any harm done to yourself for using the OneTrimmer without the shave-grade oils. Warranty does not cover improper usage of the OneTrimmer.",
           "html": false,
           "type": "text"
         },
         { "type": "spacer" },
         {
-          "text": "Item",
+          "text": "OneTrimmer by Red Star Ltd.",
           "type": "section"
         },
         {
-          "text": "Give OneTrimmer",
-          "help": "Adds one OneTrimmer to your inventory if you don't have one.",
+          "text": "(Cheat) Give OneTrimmer",
+          "help": "(Cheat) Adds OneTrimmer to your inventory (MISC). Drop it and pick it up to use it.",
           "type": "button",
           "action": {
             "type": "CallFunction",
@@ -137,8 +142,8 @@
         },
         {
           "id": "iBatteryCost:Trimmer",
-          "text": "Fusion Cells per Level",
-          "help": "Fusion cells consumed per growth level trimmed. 0 makes trimming free.",
+          "text": "Fusion Cells consumed per Style",
+          "help": "How many fusion cells OneTrimmer uses per style. 0 makes shaving/trimming free. Default: 1",
           "type": "slider",
           "valueOptions": {
             "min": 0,
@@ -149,10 +154,22 @@
         },
         {
           "id": "bShaveItem:Trimmer",
-          "text": "Require cooking oil for Clean shave",
-          "help": "Clean shave needs 1 Cooking oil in inventory. It is consumed on use.",
+          "text": "Require (Cooking) oil for Clean shaving",
+          "help": "Shaving all pubic hair off consumes 1 Cooking Oil. Default: On",
           "type": "switcher",
           "valueOptions": { "sourceType": "ModSettingBool" }
+        },
+        {
+          "id": "iTrimDelay:Trimmer",
+          "text": "Shaving delay (seconds)",
+          "help": "How long the mod waits before applying overlays. Set to 0 only if you disabled notifications. Default: 5",
+          "type": "slider",
+          "valueOptions": {
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "sourceType": "ModSettingInt"
+          }
         }
       ]
     },
@@ -165,26 +182,26 @@
           "type": "text"
         },
         {
-          "text": "Debug tools - these change the current style immediately.",
+          "text": "Debug actions: used for debug purposes, but every option is safe to use anytime.",
           "html": false,
           "type": "text"
         },
         { "type": "spacer" },
         {
           "id": "bNotify:Debug",
-          "text": "Notifications",
-          "help": "Show a notification whenever the style changes, including manual changes.",
+          "text": "Immersive notifications",
+          "help": "Shows first-person thought notifications whenever the pubic hair grows/changes, including manual changes (from this page). Default: On",
           "type": "switcher",
           "valueOptions": { "sourceType": "ModSettingBool" }
         },
         { "type": "spacer" },
         {
-          "text": "Style",
+          "text": "Pubic Hair Styles",
           "type": "section"
         },
         {
           "text": "Previous Style",
-          "help": "Step back one style in the selected pack. Stops at smooth.",
+          "help": "Shorten your current pubic hair by 1 level. Stops at smooth (no pubic hair).",
           "type": "button",
           "action": {
             "type": "CallFunction",
@@ -195,7 +212,7 @@
         },
         {
           "text": "Next Style",
-          "help": "Step forward one style. Stops at the final style of the pack.",
+          "help": "Grow your current pubic hair by 1 level. Stops at final style of the chosen pack (ultra-mega-giga-hairy/whatever looks the longest).",
           "type": "button",
           "action": {
             "type": "CallFunction",
@@ -205,8 +222,8 @@
           }
         },
         {
-          "text": "Show Status",
-          "help": "Print the current pack, style, overlay template, and time until the next change.",
+          "text": "Show Current Status",
+          "help": "Output current pack, style, overlay template and time until the next change. For technical/advanced usage and/or bug reporting.",
           "type": "button",
           "action": {
             "type": "CallFunction",
@@ -221,8 +238,19 @@
           "type": "section"
         },
         {
-          "text": "Uninstall / Clean Up",
-          "help": "Removes this mod's overlays and the OneTrimmer, then stops growth. Save afterwards, then remove the plugin.",
+          "text": "Refresh Data",
+          "help": "Rebuild the style data and re-sync the current style. Use after updating the mod.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "RefreshData"
+          }
+        },
+        {
+          "text": "Prepare for mod removal",
+          "help": "Removes overlays applied by the mod and OneTrimmer; stops the timers. After clicking, wait for confirmation. Then save and remove the plugin.",
           "type": "button",
           "action": {
             "type": "CallFunction",

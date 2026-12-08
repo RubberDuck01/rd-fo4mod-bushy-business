@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RD Bushy Business - MCM preview</title>
+<style>
+  :root {
+    --bg: #050d08;
+    --panel: #08150d;
+    --line: #1d5c37;
+    --line-soft: #16452a;
+    --green: #7dffb0;
+    --green-bright: #b6ffd4;
+    --green-dim: #4c8f66;
+    --green-dark: #0f3a22;
+    --amber: #ffd479;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #0c2416 0%, #050d08 55%, #020604 100%);
+    color: var(--green);
+    font-family: Consolas, "Lucida Console", "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  .crt {
+    width: min(1180px, 100%);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(10,30,18,.92), rgba(4,12,7,.96));
+    box-shadow: 0 0 80px rgba(0,255,110,.07) inset, 0 0 40px rgba(0,0,0,.8);
+    position: relative;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(20,60,36,.35), transparent);
+  }
+  .title {
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: var(--green-bright);
+    text-shadow: 0 0 14px rgba(125,255,176,.35);
+    text-transform: uppercase;
+  }
+  .sub { color: var(--green-dim); letter-spacing: 1px; font-size: 12px; text-transform: uppercase; }
+  .tools { display: flex; align-items: center; gap: 16px; color: var(--green-dim); font-size: 12px; }
+  .tools label { cursor: pointer; user-select: none; }
+  .tools input { accent-color: #2cff83; vertical-align: -2px; }
+  .badge { border: 1px solid var(--line); padding: 2px 8px; letter-spacing: 1px; color: var(--green); }
+  .frame { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 650px; }
+  nav.pages {
+    border-right: 1px solid var(--line);
+    padding: 14px 0;
+    background: rgba(0,0,0,.18);
+    display: flex;
+    flex-direction: column;
+  }
+  .page-btn {
+    all: unset;
+    display: block;
+    cursor: pointer;
+    padding: 13px 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: var(--green-dim);
+    border-bottom: 1px solid rgba(29,92,55,.35);
+    position: relative;
+  }
+  .page-btn:hover { color: var(--green-bright); background: rgba(125,255,176,.04); }
+  .page-btn.active {
+    color: var(--green-bright);
+    background: linear-gradient(90deg, rgba(44,255,131,.14), transparent);
+    box-shadow: inset 3px 0 0 #2cff83;
+  }
+  .nav-foot { margin-top: auto; padding: 18px 20px; color: var(--green-dim); font-size: 11px; line-height: 1.6; }
+  .panel { padding: 26px 30px 34px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    font-weight: 600;
+  }
+  .page-text { color: var(--green-dim); margin: 12px 0 6px; max-width: 70ch; }
+  .section {
+    margin: 24px 0 4px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 4px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 11px 10px;
+    border-bottom: 1px dashed var(--line-soft);
+    cursor: pointer;
+  }
+  .row:hover { background: rgba(125,255,176,.045); }
+  .row.selected { background: rgba(44,255,131,.09); box-shadow: inset 2px 0 0 #2cff83; }
+  .label { color: var(--green); }
+  .id {
+    display: none;
+    margin-left: 10px;
+    font-size: 10px;
+    letter-spacing: 0;
+    color: #6fbf8e;
+    border: 1px solid var(--line-soft);
+    padding: 1px 5px;
+    vertical-align: 2px;
+    white-space: nowrap;
+  }
+  body.show-ids .id { display: inline-block; }
+  .control { display: flex; align-items: center; gap: 12px; }
+  .switch {
+    all: unset;
+    cursor: pointer;
+    width: 70px;
+    text-align: center;
+    padding: 5px 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border: 1px solid var(--line);
+    color: var(--green-dim);
+    background: #06120b;
+  }
+  .switch.on {
+    color: #06120b;
+    background: var(--green);
+    box-shadow: 0 0 14px rgba(125,255,176,.35);
+    font-weight: 700;
+  }
+  select {
+    appearance: none;
+    min-width: 250px;
+    padding: 6px 30px 6px 10px;
+    background: #06120b url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%237dffb0' stroke-width='1.4'/></svg>") no-repeat right 10px center;
+    border: 1px solid var(--line);
+    color: var(--green-bright);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  select:focus { outline: 1px solid #2cff83; }
+  input[type="range"] {
+    width: 240px;
+    accent-color: #2cff83;
+    cursor: pointer;
+  }
+  output {
+    min-width: 62px;
+    text-align: right;
+    color: var(--green-bright);
+    font-variant-numeric: tabular-nums;
+  }
+  .action {
+    all: unset;
+    cursor: pointer;
+    padding: 5px 16px;
+    border: 1px solid var(--line);
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .action:hover { background: rgba(125,255,176,.1); color: var(--green-bright); }
+  .helpbar {
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    border-top: 1px solid var(--line);
+    padding: 14px 24px;
+    background: rgba(0,0,0,.25);
+    min-height: 64px;
+  }
+  .help-label { color: var(--green-dim); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+  #helpText { color: var(--green); }
+  .note {
+    margin-top: 22px;
+    color: var(--green-dim);
+    font-size: 11px;
+    border-left: 2px solid var(--line);
+    padding-left: 10px;
+    max-width: 70ch;
+  }
+  #toast {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    background: #0a2415;
+    border: 1px solid #2cff83;
+    color: var(--green-bright);
+    padding: 12px 16px;
+    font-size: 13px;
+    max-width: 360px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;
+    box-shadow: 0 0 24px rgba(44,255,131,.18);
+  }
+  #toast.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 820px) {
+    .frame { grid-template-columns: 1fr; }
+    nav.pages { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    .page-btn { border-bottom: 0; white-space: nowrap; }
+    .nav-foot { display: none; }
+    .row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="crt">
+  <header class="top">
+    <div>
+      <div class="title">RD Bushy Business</div>
+      <div class="sub">Glory to the bush! &middot; Version 1.0.0 &middot; MCM preview</div>
+    </div>
+    <div class="tools">
+      <label><input type="checkbox" id="showIds"> show element IDs</label>
+      <span class="badge">v1 mockup</span>
+    </div>
+  </header>
+
+  <div class="frame">
+    <nav class="pages">
+      <button class="page-btn active" data-page="growth">Growth</button>
+      <button class="page-btn" data-page="trimmer">Trimmer</button>
+      <button class="page-btn" data-page="debug">Debug</button>
+      <div class="nav-foot">
+        Mockup of <br><code>Data/MCM/Config/BushyBusiness/config.json</code>.<br><br>
+        Click any control to read its in-game help text. Nothing here saves.
+      </div>
+    </nav>
+
+    <main class="panel">
+      <!-- GROWTH -->
+      <section class="page active" id="page-growth">
+        <h2>Growth</h2>
+        <div class="page-text">How the hair grows, where it comes from, and manual controls.</div>
+
+        <div class="row" data-help="Toggles the growth timer. Disabling does not remove the current style.">
+          <div class="label">Enable Pubic Hair Growth <span class="id">bEnable:Growth</span></div>
+          <div class="control"><button class="switch on" data-toggle>ON</button></div>
+        </div>
+
+        <div class="row" data-help="Which overlay mod you'd like pubic hair applied from. PorcPubes = 19 supported styles, 3 variants; Pubes Forever = 15 supported styles.">
+          <div class="label">Pubic Hair Source Mod <span class="id">iSource:Growth</span></div>
+          <div class="control">
+            <select>
+              <option>PorcPubes (Blonde)</option>
+              <option>PorcPubes (Brunette)</option>
+              <option>PorcPubes (Ginger)</option>
+              <option selected>Pubes Forever</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" data-help="In-game hours between growth steps. Step counts differ per source (PorcPubes 19, Pubes Forever 15).">
+          <div class="label">Hours Per Step <span class="id">iHoursPerStep:Growth</span></div>
+          <div class="control">
+            <input type="range" min="1" max="168" step="1" value="24" data-unit="h">
+            <output>24h</output>
+          </div>
+        </div>
+
+        <div class="section">Actions</div>
+
+        <div class="row" data-help="Advance one style and restart the timer.">
+          <div class="label">Grow Now</div>
+          <div class="control"><button class="action" data-function="GrowNow">Run</button></div>
+        </div>
+
+        <div class="row" data-help="Adopts a recognised existing style from any supported pack (mapped by percentage), or picks a random style if none is found.">
+          <div class="label">Quick Start</div>
+          <div class="control"><button class="action" data-function="QuickStart">Run</button></div>
+        </div>
+
+        <div class="row" data-help="Remove the current overlay and return to step 0.">
+          <div class="label">Reset Growth</div>
+          <div class="control"><button class="action" data-function="ResetGrowth">Run</button></div>
+        </div>
+
+        <div class="note">Growth: one style per step, deterministic. The percentage notification uses the selected pack's length.</div>
+      </section>
+
+      <!-- TRIMMER -->
+      <section class="page" id="page-trimmer">
+        <h2>Trimmer</h2>
+        <div class="page-text">The OneTrimmer is a state-of-the-art shaver developed by Red Star Ltd. It consumes fusion energy in the form of compact fusion cells. Red Star's OneTrimmer spares no hair, but due to its shaving power Red Star Ltd. strongly recommends applying shave-grade oils to the area you intend to shave beforehand. Red Star Ltd. is not responsible for any harm done to yourself for using the OneTrimmer without the shave-grade oils. Warranty does not cover improper usage of the OneTrimmer.</div>
+
+        <div class="section">OneTrimmer by Red Star Ltd.</div>
+        <div class="row" data-help="(Cheat) Adds OneTrimmer to your inventory (MISC). Drop it and pick it up to use it.">
+          <div class="label">(Cheat) Give OneTrimmer</div>
+          <div class="control"><button class="action" data-function="GiveTrimmer">Run</button></div>
+        </div>
+
+        <div class="section">Settings</div>
+        <div class="row" data-help="How many fusion cells OneTrimmer uses per style. 0 makes shaving/trimming free. Default: 1">
+          <div class="label">Fusion Cells consumed per Style <span class="id">iBatteryCost:Trimmer</span></div>
+          <div class="control">
+            <input type="range" min="0" max="5" step="1" value="1">
+            <output>1</output>
+          </div>
+        </div>
+
+        <div class="row" data-help="Shaving all pubic hair off consumes 1 Cooking Oil. Default: On">
+          <div class="label">Require (Cooking) oil for Clean shaving <span class="id">bShaveItem:Trimmer</span></div>
+          <div class="control"><button class="switch on" data-toggle>ON</button></div>
+        </div>
+
+        <div class="row" data-help="How long the mod waits before applying overlays. Set to 0 only if you disabled notifications. Default: 5">
+          <div class="label">Shaving delay (seconds) <span class="id">iTrimDelay:Trimmer</span></div>
+          <div class="control">
+            <input type="range" min="0" max="10" step="1" value="5" data-unit="s">
+            <output>5s</output>
+          </div>
+        </div>
+
+        <div class="note">Craftable at the Chemistry station under Utility: Aluminum 4, Circuitry 4, Fiber optics 2, Nuclear material 2, Screws 4, Springs 3.</div>
+      </section>
+
+      <!-- DEBUG -->
+      <section class="page" id="page-debug">
+        <h2>Debug</h2>
+        <div class="page-text">Debug actions: used for debug purposes, but every option is safe to use anytime.</div>
+
+        <div class="row" data-help="Shows first-person thought notifications whenever the pubic hair grows/changes, including manual changes (from this page). Default: On">
+          <div class="label">Immersive notifications <span class="id">bNotify:Debug</span></div>
+          <div class="control"><button class="switch on" data-toggle>ON</button></div>
+        </div>
+
+        <div class="section">Pubic Hair Styles</div>
+        <div class="row" data-help="Shorten your current pubic hair by 1 level. Stops at smooth (no pubic hair).">
+          <div class="label">Previous Style</div>
+          <div class="control"><button class="action" data-function="DebugPrev">Run</button></div>
+        </div>
+        <div class="row" data-help="Grow your current pubic hair by 1 level. Stops at final style of the chosen pack (ultra-mega-giga-hairy/whatever looks the longest).">
+          <div class="label">Next Style</div>
+          <div class="control"><button class="action" data-function="DebugNext">Run</button></div>
+        </div>
+        <div class="row" data-help="Output current pack, style, overlay template and time until the next change. For technical/advanced usage and/or bug reporting.">
+          <div class="label">Show Current Status</div>
+          <div class="control"><button class="action" data-function="ShowStatus">Run</button></div>
+        </div>
+
+        <div class="section">Maintenance</div>
+        <div class="row" data-help="Rebuild the style data and re-sync the current style. Use after updating the mod.">
+          <div class="label">Refresh Data</div>
+          <div class="control"><button class="action" data-function="RefreshData">Run</button></div>
+        </div>
+        <div class="row" data-help="Removes overlays applied by the mod and OneTrimmer; stops the timers. After clicking, wait for confirmation. Then save and remove the plugin.">
+          <div class="label">Prepare for mod removal</div>
+          <div class="control"><button class="action" data-function="Uninstall">Run</button></div>
+        </div>
+
+        <div class="note">The notifications toggle currently also silences error messages; Show Current Status always prints.</div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="helpbar">
+    <span class="help-label">Help</span>
+    <span id="helpText">Select an option to see its description.</span>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const helpText = document.getElementById("helpText");
+  const toast = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("visible"), 2200);
+  }
+
+  document.querySelectorAll(".page-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".page-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelector("#page-" + btn.dataset.page).classList.add("active");
+      helpText.textContent = "Select an option to see its description.";
+    });
+  });
+
+  document.querySelectorAll(".row").forEach(row => {
+    row.addEventListener("click", (e) => {
+      document.querySelectorAll(".row").forEach(r => r.classList.remove("selected"));
+      row.classList.add("selected");
+      helpText.textContent = row.dataset.help || "No help text.";
+      const action = e.target.closest(".action");
+      if (action) {
+        showToast("Mock: " + action.dataset.function + "()");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-toggle]").forEach(sw => {
+    sw.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sw.closest(".row").click();
+      sw.classList.toggle("on");
+      sw.textContent = sw.classList.contains("on") ? "ON" : "OFF";
+    });
+  });
+
+  document.querySelectorAll("input[type=range]").forEach(slider => {
+    const out = slider.parentElement.querySelector("output");
+    const unit = slider.dataset.unit || "";
+    const render = () => { out.textContent = slider.value + unit; };
+    slider.addEventListener("input", render);
+    slider.addEventListener("click", (e) => e.stopPropagation());
+    render();
+  });
+
+  document.querySelectorAll("select").forEach(sel => {
+    sel.addEventListener("click", (e) => e.stopPropagation());
+    sel.addEventListener("focus", () => sel.closest(".row").click());
+  });
+
+  document.getElementById("showIds").addEventListener("change", (e) => {
+    document.body.classList.toggle("show-ids", e.target.checked);
+  });
+</script>
+</body>
+</html>

@@ -6,7 +6,11 @@ Import Overlays
 
 Group Constants
     String Property MOD_NAME = "BushyBusiness" AutoReadOnly
+    String Property MOD_VERSION_TEXT = "1.0.0" AutoReadOnly
+    Int Property MOD_VERSION = 1 AutoReadOnly
+    {MOD_VERSION drives the save-upgrade reconcile; MOD_VERSION_TEXT is display only.}
     Int Property GROWTH_TIMER = 1 AutoReadOnly
+    Int Property TRIM_TIMER = 2 AutoReadOnly
     Int Property FUSION_CELL_FORM = 792727 AutoReadOnly
     {AmmoFusionCell (0x000C1897) in Fallout4.esm}
     Int Property SHAVE_ITEM_FORM = 401319 AutoReadOnly
@@ -15,7 +19,13 @@ EndGroup
 
 Group ModAssets
     Message Property OneTrimmerMenu Auto Const Mandatory
-    Potion Property OneTrimmerPotion Auto Const Mandatory
+    Message Property OneTrimmerPrompt Auto Const Mandatory
+    MiscObject Property OneTrimmerItem Auto Const Mandatory
+EndGroup
+
+Group ModScripts
+    Quest Property PlayerEventsQuest Auto Const
+    {BBS_PlayerEvents; carries the player's item-added/removed alias.}
 EndGroup
 
 Int step = 0
@@ -27,6 +37,10 @@ Bool bNotify = True
 Bool bUninstalled = False
 Int batteryCost = 1
 Bool bShaveItem = False
+Bool bTrimmerDropped = False
+Int pendingTarget = -1
+Int trimDelay = 5
+Int savedVersion = 0
 Float growthDeadline = 0.0
 Int detectedStep = -1
 Int detectedLen = 0
@@ -37,10 +51,11 @@ Event OnQuestInit()
     Debug.Trace("BushyBusiness: quest init")
     RegisterForExternalEvent("OnMCMSettingChange|" + MOD_NAME, "OnMCMSettingChange")
     RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
+    EnsurePlayerEvents()
     InitData()
     ReadSettings()
+    savedVersion = MOD_VERSION
     uid = -1
-    GiveTrimmer()
     StartGrowthTimer()
 EndEvent
 
@@ -48,12 +63,26 @@ Event OnQuestShutdown()
     UnregisterForExternalEvent("OnMCMSettingChange|" + MOD_NAME)
     UnregisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
     CancelTimerGameTime(GROWTH_TIMER)
+    CancelTimer(TRIM_TIMER)
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
     Debug.Trace("BushyBusiness: player load")
-    InitData()
+    EnsurePlayerEvents()
     ReadSettings()
+    RebuildKnown()
+    FinishPendingTrim()
+
+    Int maxSteps = GetStepCount()
+    If step > maxSteps
+        step = maxSteps
+    EndIf
+
+    If savedVersion != MOD_VERSION
+        savedVersion = MOD_VERSION
+        Reconcile()
+    EndIf
+
     ResumeGrowthTimer()
 EndEvent
 
@@ -63,9 +92,19 @@ Event OnTimerGameTime(Int aiTimerId)
     EndIf
 EndEvent
 
+Event OnTimer(Int aiTimerId)
+    If aiTimerId == TRIM_TIMER
+        FinishPendingTrim()
+    EndIf
+EndEvent
+
 Function OnMCMSettingChange(String asModName, String id)
     If asModName != MOD_NAME
         Return
+    EndIf
+
+    If id == "iSource:Growth" && pendingTarget >= 0
+        FinishPendingTrim()
     EndIf
 
     Int oldStep = step
@@ -75,7 +114,9 @@ Function OnMCMSettingChange(String asModName, String id)
 
     If id == "iSource:Growth"
         step = MapStep(oldStep, oldLen, GetStepCount())
-        ApplyCurrentStep()
+        If step > 0
+            ApplyCurrentStep()
+        EndIf
         StartGrowthTimer()
     ElseIf id == "iHoursPerStep:Growth"
         StartGrowthTimer()
@@ -90,7 +131,7 @@ Function OnMCMSettingChange(String asModName, String id)
 EndFunction
 
 Function GrowNow()
-    If bUninstalled || !bEnable
+    If bUninstalled || !bEnable || pendingTarget >= 0
         Return
     EndIf
 
@@ -117,6 +158,8 @@ Function GrowNow()
 EndFunction
 
 Function ResetGrowth()
+    CancelTimer(TRIM_TIMER)
+    pendingTarget = -1
     step = 0
     ClearKnownOverlays()
     uid = -1
@@ -127,7 +170,7 @@ Function ResetGrowth()
     StartGrowthTimer()
 EndFunction
 
-Function ApplyCurrentStep()
+Function ApplyCurrentStep(Bool abNotify = True)
     If bUninstalled
         Return
     EndIf
@@ -144,7 +187,9 @@ Function ApplyCurrentStep()
         uid = -1
         Overlays.Update(p)
         p.QueueUpdate(flags = 0xC)
-        NotifyFlavor(FlavorMessage())
+        If abNotify
+            NotifyFlavor(FlavorMessage())
+        EndIf
         Return
     EndIf
 
@@ -180,7 +225,9 @@ Function ApplyCurrentStep()
     uid = Overlays.Add(p, True, e)
     Overlays.Update(p)
     p.QueueUpdate(flags = 0xC)
-    NotifyFlavor(FlavorMessage())
+    If abNotify
+        NotifyFlavor(FlavorMessage())
+    EndIf
 EndFunction
 
 String[] Function GetSelectedList()
@@ -254,6 +301,100 @@ Function InitData()
     EndIf
 EndFunction
 
+Function RebuildKnown()
+    knownAll = BBS_SourceData.KnownAll()
+EndFunction
+
+Function EnsurePlayerEvents()
+    {The item events live on a player alias in BBS_PlayerEvents. Start the
+     quest if a save never ran it, and fill the alias if it came up empty
+     (e.g. saves that loaded the mod with an older fill type).}
+    If PlayerEventsQuest == None
+        Return
+    EndIf
+
+    If !PlayerEventsQuest.IsRunning()
+        PlayerEventsQuest.Start()
+        Debug.Trace("BushyBusiness: started player events quest")
+    EndIf
+
+    ReferenceAlias a = PlayerEventsQuest.GetAlias(0) as ReferenceAlias
+    If a == None
+        Return
+    EndIf
+
+    Actor p = Game.GetPlayer()
+    If p == None
+        Return
+    EndIf
+
+    If a.GetReference() != p
+        a.ForceRefTo(p)
+        Debug.Trace("BushyBusiness: force-filled player alias")
+    EndIf
+EndFunction
+
+String Function EventsState()
+    If PlayerEventsQuest == None
+        Return "no quest"
+    EndIf
+
+    String s = "quest "
+    If PlayerEventsQuest.IsRunning()
+        s += "running"
+    Else
+        s += "stopped"
+    EndIf
+
+    ReferenceAlias a = PlayerEventsQuest.GetAlias(0) as ReferenceAlias
+    If a == None
+        Return s + ", no alias"
+    ElseIf a.GetReference() == None
+        Return s + ", alias empty"
+    ElseIf a.GetReference() == Game.GetPlayer()
+        Return s + ", alias ok"
+    EndIf
+    Return s + ", alias on another ref"
+EndFunction
+
+Function Reconcile()
+    If bUninstalled
+        Return
+    EndIf
+
+    DetectExistingStyle()
+    If detectedStep > 0
+        step = MapStep(detectedStep, detectedLen, GetStepCount())
+        ApplyCurrentStep(False)
+        Debug.Notification("Bushy Business: updated, style refreshed.")
+        StartGrowthTimer()
+    EndIf
+EndFunction
+
+Function RefreshData()
+    If bUninstalled
+        Notify("Uninstalled - re-enable growth first.")
+        Return
+    EndIf
+
+    RebuildKnown()
+    DetectExistingStyle()
+    If detectedStep > 0
+        step = MapStep(detectedStep, detectedLen, GetStepCount())
+    EndIf
+
+    Int maxSteps = GetStepCount()
+    If step > maxSteps
+        step = maxSteps
+    EndIf
+
+    If step > 0
+        ApplyCurrentStep(False)
+    EndIf
+    Debug.Notification("Bushy Business: data refreshed.")
+    StartGrowthTimer()
+EndFunction
+
 Function ReadSettings()
     If MCM.IsInstalled()
         bEnable = MCM.GetModSettingBool(MOD_NAME, "bEnable:Growth")
@@ -262,6 +403,7 @@ Function ReadSettings()
         bNotify = MCM.GetModSettingBool(MOD_NAME, "bNotify:Debug")
         batteryCost = MCM.GetModSettingInt(MOD_NAME, "iBatteryCost:Trimmer")
         bShaveItem = MCM.GetModSettingBool(MOD_NAME, "bShaveItem:Trimmer")
+        trimDelay = MCM.GetModSettingInt(MOD_NAME, "iTrimDelay:Trimmer")
     Else
         bEnable = True
         sourceIndex = 0
@@ -269,6 +411,7 @@ Function ReadSettings()
         bNotify = True
         batteryCost = 1
         bShaveItem = True
+        trimDelay = 5
     EndIf
 
     If sourceIndex < 0 || sourceIndex >= BBS_SourceData.Count()
@@ -282,6 +425,11 @@ Function ReadSettings()
     ElseIf batteryCost > 5
         batteryCost = 5
     EndIf
+    If trimDelay < 0
+        trimDelay = 0
+    ElseIf trimDelay > 10
+        trimDelay = 10
+    EndIf
 EndFunction
 
 Function GiveTrimmer()
@@ -289,17 +437,80 @@ Function GiveTrimmer()
         Return
     EndIf
     Actor p = Game.GetPlayer()
-    If p == None || OneTrimmerPotion == None
+    If p == None || OneTrimmerItem == None
         Return
     EndIf
-    If p.GetItemCount(OneTrimmerPotion) == 0
-        p.AddItem(OneTrimmerPotion, 1, True)
+    If p.GetItemCount(OneTrimmerItem) == 0
+        bTrimmerDropped = False
+        p.AddItem(OneTrimmerItem, 1, False)
+    EndIf
+EndFunction
+
+Bool Function IsTrimmer(Form f)
+    Return OneTrimmerItem != None && f == OneTrimmerItem
+EndFunction
+
+MiscObject Function GetTrimmerItem()
+    Return OneTrimmerItem
+EndFunction
+
+Function NoteTrimmerRemoved(Form akBaseItem)
+    If IsTrimmer(akBaseItem)
+        bTrimmerDropped = True
+        Debug.Trace("BushyBusiness: trimmer removed, pickup armed")
+    EndIf
+EndFunction
+
+Function NoteTrimmerAdded(Form akBaseItem, ObjectReference akSourceContainer)
+    If !IsTrimmer(akBaseItem)
+        Return
+    EndIf
+
+    Bool wasDropped = bTrimmerDropped
+    bTrimmerDropped = False
+
+    If wasDropped
+        If akSourceContainer == None
+            Debug.Trace("BushyBusiness: trimmer added from world, was dropped")
+        Else
+            Debug.Trace("BushyBusiness: trimmer added from a container, ignoring")
+        EndIf
+    Else
+        Debug.Trace("BushyBusiness: trimmer added, not a drop pickup")
+    EndIf
+
+    If bUninstalled || !wasDropped || akSourceContainer != None
+        Return
+    EndIf
+
+    If pendingTarget >= 0
+        Return
+    EndIf
+
+    Actor p = Game.GetPlayer()
+    If p == None || p.GetActorBase().GetSex() != 1
+        Return
+    EndIf
+
+    If OneTrimmerPrompt == None
+        ShowTrimmerMenu()
+        Return
+    EndIf
+
+    Int choice = OneTrimmerPrompt.Show()
+    If choice == 0
+        ShowTrimmerMenu()
     EndIf
 EndFunction
 
 Function ShowTrimmerMenu()
     Actor p = Game.GetPlayer()
     If p == None || p.GetActorBase().GetSex() != 1 || OneTrimmerMenu == None
+        Return
+    EndIf
+
+    If pendingTarget >= 0
+        Debug.Notification("I'm already trimming.")
         Return
     EndIf
 
@@ -361,36 +572,57 @@ Function ShowTrimmerMenu()
             Debug.MessageBox(head + "The trimmer doesn't work. I need " + FusionCells(cost) + " for it.")
             Return
         EndIf
-        p.RemoveItem(cellForm, cost, True)
+    EndIf
+
+    Debug.Notification(TrimStartLine())
+
+    If cost > 0 && cellForm != None
+        p.RemoveItem(cellForm, cost, False)
     EndIf
 
     If choice == 3 && bShaveItem && shaveItem != None
-        p.RemoveItem(shaveItem, 1, True)
+        p.RemoveItem(shaveItem, 1, False)
     EndIf
 
-    If choice == 3
-        ShaveAll()
+    pendingTarget = target
+    If trimDelay > 0
+        StartTimer(trimDelay as Float, TRIM_TIMER)
     Else
-        ShaveSteps(step - target)
+        FinishPendingTrim()
     EndIf
 EndFunction
 
-Function ShaveSteps(Int n)
-    If n <= 0
+Function FinishPendingTrim()
+    CancelTimer(TRIM_TIMER)
+    If pendingTarget < 0 || bUninstalled
+        pendingTarget = -1
         Return
     EndIf
-    step -= n
-    If step < 0
-        step = 0
-    EndIf
-    ApplyCurrentStep()
+    step = pendingTarget
+    pendingTarget = -1
+    ApplyCurrentStep(False)
+    Debug.Notification(TrimEndLine())
     StartGrowthTimer()
 EndFunction
 
-Function ShaveAll()
-    step = 0
-    ApplyCurrentStep()
-    StartGrowthTimer()
+String Function TrimStartLine()
+    String[] lines = new String[5]
+    lines[0] = "Hopefully I don't cut myself..."
+    lines[1] = "Steady hands, steady hands..."
+    lines[2] = "Just a little off the top... and the sides... maybe everything?"
+    lines[3] = "Heh, time to go, sweet little garden of mine..."
+    lines[4] = "This is either going to look great or be a disaster..."
+    Return lines[Utility.RandomInt(0, lines.Length - 1)]
+EndFunction
+
+String Function TrimEndLine()
+    String[] lines = new String[5]
+    lines[0] = "Yay, it feels fresh!"
+    lines[1] = "Sweet! I feel like my lower half can breathe again!"
+    lines[2] = "Yeah, it's smooth. Very smooth!"
+    lines[3] = "Whew! The garden is under control! For now..."
+    lines[4] = "Huh, not bad. Not bad at all!"
+    Return lines[Utility.RandomInt(0, lines.Length - 1)]
 EndFunction
 
 String Function DescribeStep(Int s)
@@ -488,7 +720,7 @@ Function DetectExistingStyle()
 EndFunction
 
 Function DebugNext()
-    If bUninstalled
+    If bUninstalled || pendingTarget >= 0
         Return
     EndIf
 
@@ -500,7 +732,7 @@ Function DebugNext()
 EndFunction
 
 Function DebugPrev()
-    If bUninstalled
+    If bUninstalled || pendingTarget >= 0
         Return
     EndIf
 
@@ -512,6 +744,7 @@ Function DebugPrev()
 EndFunction
 
 Function ShowStatus()
+    EnsurePlayerEvents()
     Int maxSteps = GetStepCount()
     String[] list = GetSelectedList()
 
@@ -532,11 +765,17 @@ Function ShowStatus()
         If hours <= 0.0
             sTimer = "due now"
         Else
-            sTimer = "next in " + (hours as Int) + "h"
+            sTimer = "in " + (hours as Int) + "h"
         EndIf
     EndIf
 
-    Debug.Notification("Bushy Business: " + BBS_SourceData.Name(sourceIndex) + " | " + Percent() + "% | style " + step + "/" + maxSteps + " | " + template + " | " + sTimer)
+    String msg = "Bushy Business v" + MOD_VERSION_TEXT + "\n\n"
+    msg += "Pack: " + BBS_SourceData.Name(sourceIndex) + "\n"
+    msg += "Style: " + step + "/" + maxSteps + " (" + Percent() + "%)\n"
+    msg += "Template: " + template + "\n"
+    msg += "Next: " + sTimer + "\n\n"
+    msg += "Player events: " + EventsState()
+    Debug.MessageBox(msg)
 EndFunction
 
 Function Uninstall()
@@ -550,14 +789,17 @@ Function Uninstall()
     Overlays.Update(p)
     p.QueueUpdate(flags = 0xC)
 
-    If OneTrimmerPotion != None
-        Int count = p.GetItemCount(OneTrimmerPotion)
+    If OneTrimmerItem != None
+        Int count = p.GetItemCount(OneTrimmerItem)
         If count > 0
-            p.RemoveItem(OneTrimmerPotion, count, True)
+            p.RemoveItem(OneTrimmerItem, count, True)
         EndIf
     EndIf
+    bTrimmerDropped = False
 
     CancelTimerGameTime(GROWTH_TIMER)
+    CancelTimer(TRIM_TIMER)
+    pendingTarget = -1
     growthDeadline = 0.0
     bUninstalled = True
 
