@@ -411,6 +411,33 @@ Peak bush achieved! Now, do I leave it... Or shave it?</pre>
           </div>
           <button class="copy">copy</button>
         </div>
+
+        <div class="msg" data-text="radiation shed hair loss clumps pubes falling off glowing dark garden wilting">
+          <div>
+            <div class="meta"><span class="label">Radiation shed (random of 7)</span><span class="tag script">script</span><span class="where">ShedFlavorMessage()</span></div>
+            <pre>Ugh... my hair is falling out in clumps...
+What the...? My pubes are coming off...
+Radiation is making me sick... And it's shedding my garden...
+Please, make it stop!
+Oh no, my bush is thinning out... this can't be good.
+Why does it keep falling off?!
+This is what I get for glowing in the dark...</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
+
+        <div class="msg" data-text="radiation bald grow back pubes down there nothing radiation smooth miss bush flush rads">
+          <div>
+            <div class="meta"><span class="label">Radiation bald (random of 6)</span><span class="tag script">script</span><span class="where">RadBaldLine()</span></div>
+            <pre>Why doesn't it want to grow back...?
+It's been a while since I felt my pubes down there...
+Still nothing... maybe it's the radiation?
+Is it ever going to grow back?
+It's smooth, sure, but... I miss my bush...
+Maybe I should flush the rads out of my system...</pre>
+          </div>
+          <button class="copy">copy</button>
+        </div>
       </section>
 
       <section id="growth-words">
@@ -478,8 +505,8 @@ unknown   <span class="dim">&lt;- fallback</span></pre>
 
       <section id="status-box">
         <h2>Debug status box</h2>
-        <p class="note">Clicking Show Current Status. <span class="mono">Next growth in</span> is one of: <span class="mono">Nh</span>, <span class="mono">due now</span>, <span class="mono">timer stopped</span>, <span class="mono">growth disabled</span>, <span class="mono">uninstalled</span>.</p>
-        <div class="msg" data-text="status box pack style template next player events">
+        <p class="note">Clicking Show Current Status. The time line is <span class="mono">Next growth in</span> (or <span class="mono">Next radiation check</span> at max style while shedding), and the value is one of: <span class="mono">Nh</span>, <span class="mono">due now</span>, <span class="mono">timer stopped</span>, <span class="mono">growth disabled</span>, <span class="mono">uninstalled</span>.</p>
+        <div class="msg" data-text="status box pack style template next player events radiation">
           <div>
             <div class="meta"><span class="label">ShowCurrentStatus</span><span class="tag script">script</span><span class="where">ShowStatus()</span></div>
             <pre>Bushy Business v<span class="ph">&lt;version&gt;</span>
@@ -489,7 +516,8 @@ Style: <span class="ph">&lt;n&gt;</span>/<span class="ph">&lt;max&gt;</span> (<s
 Template: <span class="ph">&lt;overlay template&gt;</span>
 Next growth in: <span class="ph">&lt;time&gt;</span>
 
-Player events: <span class="ph">&lt;quest state&gt;</span>, <span class="ph">&lt;alias state&gt;</span></pre>
+Player events: <span class="ph">&lt;quest state&gt;</span>, <span class="ph">&lt;alias state&gt;</span>
+Radiation: <span class="ph">&lt;pct&gt;</span>% (sheds at <span class="ph">&lt;threshold&gt;</span>%+)   <span class="dim">&lt;- only when radiation is enabled</span></pre>
           </div>
           <button class="copy">copy</button>
         </div>

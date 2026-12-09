@@ -15,6 +15,12 @@ Group Constants
     {AmmoFusionCell (0x000C1897) in Fallout4.esm}
     Int Property SHAVE_ITEM_FORM = 401319 AutoReadOnly
     {CookingOil (0x00061FA7); consumed for a clean shave}
+    Int Property RADS_FORM = 737 AutoReadOnly
+    {Rads actor value (0x000002E1); 10 rads = 1% max HP, 1000 = lethal}
+    Float Property SHED_BASE = 0.25 AutoReadOnly
+    {Fraction of the current style that can shed at the threshold}
+    Float Property SHED_MAX_PCT = 95.0 AutoReadOnly
+    {Rads percent where shed severity reaches its maximum (100% is lethal)}
 EndGroup
 
 Group ModAssets
@@ -44,6 +50,9 @@ Int savedVersion = 0
 Float growthDeadline = 0.0
 Int detectedStep = -1
 Int detectedLen = 0
+Bool bRadShed = False
+Int radShedThreshold = 10
+ActorValue radsAV
 
 String[] knownAll
 
@@ -88,7 +97,7 @@ EndEvent
 
 Event OnTimerGameTime(Int aiTimerId)
     If aiTimerId == GROWTH_TIMER
-        GrowNow()
+        GrowthTick()
     EndIf
 EndEvent
 
@@ -127,6 +136,8 @@ Function OnMCMSettingChange(String asModName, String id)
         Else
             CancelTimerGameTime(GROWTH_TIMER)
         EndIf
+    ElseIf id == "bRadShed:Radiation" || id == "iRadShedThreshold:Radiation"
+        StartGrowthTimer()
     EndIf
 EndFunction
 
@@ -155,6 +166,103 @@ Function GrowNow()
     step += 1
     ApplyCurrentStep()
     StartGrowthTimer()
+EndFunction
+
+Function GrowthTick()
+    {Timer decision: shed when irradiated, otherwise grow one step. Rads are read once.}
+    If bUninstalled || !bEnable || pendingTarget >= 0
+        Return
+    EndIf
+
+    Actor p = Game.GetPlayer()
+    If p == None || p.GetActorBase().GetSex() != 1
+        Return
+    EndIf
+
+    String plugin = BBS_SourceData.Plugin(sourceIndex)
+    If !Game.IsPluginInstalled(plugin)
+        Notify(BBS_SourceData.Name(sourceIndex) + " is not installed")
+        Return
+    EndIf
+
+    Float radsPct = RadsPercent()
+
+    If bRadShed && radShedThreshold > 0 && radsPct >= (radShedThreshold as Float)
+        If step > 0
+            ShedStep(radsPct)
+        Else
+            NotifyFlavor(RadBaldLine())
+        EndIf
+    ElseIf step < GetStepCount()
+        step += 1
+        ApplyCurrentStep()
+    EndIf
+
+    StartGrowthTimer()
+EndFunction
+
+Float Function RadsPercent()
+    {Rads are 0-1000, where 1000 is lethal; 10 rads = 1% max HP.}
+    Actor p = Game.GetPlayer()
+    ActorValue av = GetRadsAV()
+    If p == None || av == None
+        Return 0.0
+    EndIf
+
+    Float pct = p.GetValue(av) / 10.0
+    If pct < 0.0
+        pct = 0.0
+    ElseIf pct > 100.0
+        pct = 100.0
+    EndIf
+    Return pct
+EndFunction
+
+ActorValue Function GetRadsAV()
+    If radsAV == None
+        radsAV = Game.GetForm(RADS_FORM) as ActorValue
+    EndIf
+    Return radsAV
+EndFunction
+
+Function ShedStep(Float afRadsPct)
+    If step <= 0
+        Return
+    EndIf
+
+    Float span = SHED_MAX_PCT - (radShedThreshold as Float)
+    If span < 1.0
+        span = 1.0
+    EndIf
+
+    Float severity = (afRadsPct - (radShedThreshold as Float)) / span
+    If severity < 0.0
+        severity = 0.0
+    ElseIf severity > 1.0
+        severity = 1.0
+    EndIf
+
+    Float fraction = SHED_BASE + ((1.0 - SHED_BASE) * severity)
+    Float exact = (step as Float) * fraction
+    Int maxDrop = exact as Int
+    If exact > (maxDrop as Float)
+        maxDrop += 1
+    EndIf
+    If maxDrop < 1
+        maxDrop = 1
+    ElseIf maxDrop > step
+        maxDrop = step
+    EndIf
+
+    Int drop = Utility.RandomInt(1, maxDrop)
+    step = step - drop
+    If step < 0
+        step = 0
+    EndIf
+
+    Debug.Trace("BushyBusiness: shed " + drop + " at " + (afRadsPct as Int) + "% rads, style " + step)
+    ApplyCurrentStep(False)
+    NotifyFlavor(ShedFlavorMessage())
 EndFunction
 
 Function ResetGrowth()
@@ -265,7 +373,8 @@ Function StartGrowthTimer()
         growthDeadline = 0.0
         Return
     EndIf
-    If bEnable && hoursPerStep > 0 && step < GetStepCount()
+    Bool canGrow = step < GetStepCount()
+    If bEnable && hoursPerStep > 0 && (canGrow || bRadShed)
         growthDeadline = Utility.GetCurrentGameTime() + ((hoursPerStep as Float) / 24.0)
         StartTimerGameTime(hoursPerStep as Float, GROWTH_TIMER)
     Else
@@ -275,7 +384,10 @@ EndFunction
 
 Function ResumeGrowthTimer()
     CancelTimerGameTime(GROWTH_TIMER)
-    If bUninstalled || !bEnable || hoursPerStep <= 0 || step >= GetStepCount()
+    If bUninstalled || !bEnable || hoursPerStep <= 0
+        Return
+    EndIf
+    If step >= GetStepCount() && !bRadShed
         Return
     EndIf
 
@@ -286,7 +398,7 @@ Function ResumeGrowthTimer()
 
     Float remaining = (growthDeadline - Utility.GetCurrentGameTime()) * 24.0
     If remaining <= 0.0
-        GrowNow()
+        GrowthTick()
     Else
         If remaining > (hoursPerStep as Float)
             remaining = hoursPerStep as Float
@@ -404,6 +516,8 @@ Function ReadSettings()
         batteryCost = MCM.GetModSettingInt(MOD_NAME, "iBatteryCost:Trimmer")
         bShaveItem = MCM.GetModSettingBool(MOD_NAME, "bShaveItem:Trimmer")
         trimDelay = MCM.GetModSettingInt(MOD_NAME, "iTrimDelay:Trimmer")
+        bRadShed = MCM.GetModSettingBool(MOD_NAME, "bRadShed:Radiation")
+        radShedThreshold = MCM.GetModSettingInt(MOD_NAME, "iRadShedThreshold:Radiation")
     Else
         bEnable = True
         sourceIndex = 0
@@ -412,6 +526,8 @@ Function ReadSettings()
         batteryCost = 1
         bShaveItem = True
         trimDelay = 5
+        bRadShed = False
+        radShedThreshold = 10
     EndIf
 
     If sourceIndex < 0 || sourceIndex >= BBS_SourceData.Count()
@@ -429,6 +545,11 @@ Function ReadSettings()
         trimDelay = 0
     ElseIf trimDelay > 10
         trimDelay = 10
+    EndIf
+    If radShedThreshold < 1
+        radShedThreshold = 1
+    ElseIf radShedThreshold > 95
+        radShedThreshold = 95
     EndIf
 EndFunction
 
@@ -625,6 +746,30 @@ String Function TrimEndLine()
     Return lines[Utility.RandomInt(0, lines.Length - 1)]
 EndFunction
 
+String Function ShedFlavorMessage()
+    String[] lines = new String[7]
+    lines[0] = "Ugh... my hair is falling out in clumps..."
+    lines[1] = "What the...? My pubes are coming off..."
+    lines[2] = "Radiation is making me sick... And it's shedding my garden..."
+    lines[3] = "Please, make it stop!"
+    lines[4] = "Oh no, my bush is thinning out... this can't be good."
+    lines[5] = "Why does it keep falling off?!"
+    lines[6] = "This is what I get for glowing in the dark..."
+    String line = lines[Utility.RandomInt(0, lines.Length - 1)]
+    Return line + " (" + Percent() + "%)"
+EndFunction
+
+String Function RadBaldLine()
+    String[] lines = new String[6]
+    lines[0] = "Why doesn't it want to grow back...?"
+    lines[1] = "It's been a while since I felt my pubes down there..."
+    lines[2] = "Still nothing... maybe it's the radiation?"
+    lines[3] = "Is it ever going to grow back?"
+    lines[4] = "It's smooth, sure, but... I miss my bush..."
+    lines[5] = "Maybe I should flush the rads out of my system..."
+    Return lines[Utility.RandomInt(0, lines.Length - 1)]
+EndFunction
+
 String Function DescribeStep(Int s)
     If s <= 0
         Return "smooth and bare"
@@ -769,12 +914,20 @@ Function ShowStatus()
         EndIf
     EndIf
 
+    String nextLabel = "Next growth in: "
+    If step >= maxSteps && bRadShed
+        nextLabel = "Next radiation check: "
+    EndIf
+
     String msg = "Bushy Business v" + MOD_VERSION_TEXT + "\n\n"
     msg += "Pack: " + BBS_SourceData.Name(sourceIndex) + "\n"
     msg += "Style: " + step + "/" + maxSteps + " (" + Percent() + "%)\n"
     msg += "Template: " + template + "\n"
-    msg += "Next growth in: " + sTimer + "\n\n"
+    msg += nextLabel + sTimer + "\n\n"
     msg += "Player events: " + EventsState()
+    If bRadShed
+        msg += "\nRadiation: " + (RadsPercent() as Int) + "% (sheds at " + radShedThreshold + "%+)"
+    EndIf
     Debug.MessageBox(msg)
 EndFunction
 

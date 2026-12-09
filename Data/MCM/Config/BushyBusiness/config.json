@@ -174,6 +174,41 @@
       ]
     },
     {
+      "pageDisplayName": "Radiation",
+      "content": [
+        {
+          "text": "<p align='center'><b><font size='24'>Radiation</font></b></p>",
+          "html": true,
+          "type": "text"
+        },
+        {
+          "text": "Radiation is hard on the body, and on your bush. When enabled, being affected by radiation can cause the loss of your precious bush.",
+          "html": false,
+          "type": "text"
+        },
+        { "type": "spacer" },
+        {
+          "id": "bRadShed:Radiation",
+          "text": "Radiation causes hair loss",
+          "help": "When enabled, radiation causes your pubic hair to fall off. Default: Off",
+          "type": "switcher",
+          "valueOptions": { "sourceType": "ModSettingBool" }
+        },
+        {
+          "id": "iRadShedThreshold:Radiation",
+          "text": "Shedding threshold (%)",
+          "help": "10% = 100 rads. At or above this level, each growth tick randomly sheds hair instead of growing it. Capped at 95% because 100% radiation is lethal. Default: 10%",
+          "type": "slider",
+          "valueOptions": {
+            "min": 1,
+            "max": 95,
+            "step": 1,
+            "sourceType": "ModSettingInt"
+          }
+        }
+      ]
+    },
+    {
       "pageDisplayName": "Debug",
       "content": [
         {

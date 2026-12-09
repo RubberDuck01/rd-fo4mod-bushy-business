@@ -256,6 +256,7 @@
     <nav class="pages">
       <button class="page-btn active" data-page="growth">Growth</button>
       <button class="page-btn" data-page="trimmer">Trimmer</button>
+      <button class="page-btn" data-page="radiation">Radiation</button>
       <button class="page-btn" data-page="debug">Debug</button>
       <div class="nav-foot">
         Mockup of <br><code>Data/MCM/Config/BushyBusiness/config.json</code>.<br><br>
@@ -348,6 +349,29 @@
         </div>
 
         <div class="note">Craftable at the Chemistry station under Utility: Aluminum 4, Circuitry 4, Fiber optics 2, Nuclear material 2, Screws 4, Springs 3.</div>
+      </section>
+
+      <!-- RADIATION -->
+      <section class="page" id="page-radiation">
+        <h2>Radiation</h2>
+        <div class="page-text">Radiation is hard on the body, and on your bush. When enabled, being affected by radiation can cause the loss of your precious bush.</div>
+
+        <div class="section">Shedding</div>
+
+        <div class="row" data-help="When enabled, radiation causes your pubic hair to fall off. Default: Off">
+          <div class="label">Radiation causes hair loss <span class="id">bRadShed:Radiation</span></div>
+          <div class="control"><button class="switch" data-toggle>OFF</button></div>
+        </div>
+
+        <div class="row" data-help="10% = 100 rads. At or above this level, each growth tick randomly sheds hair instead of growing it. Capped at 95% because 100% radiation is lethal. Default: 10%">
+          <div class="label">Shedding threshold (%) <span class="id">iRadShedThreshold:Radiation</span></div>
+          <div class="control">
+            <input type="range" min="1" max="95" step="1" value="10" data-unit="%">
+            <output>10%</output>
+          </div>
+        </div>
+
+        <div class="note">Shedding is random: the longer the hair, the more can come off in one tick. It stops at smooth and resumes growing once radiation is below the threshold.</div>
       </section>
 
       <!-- DEBUG -->
