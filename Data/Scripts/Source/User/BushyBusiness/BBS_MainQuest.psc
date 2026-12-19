@@ -29,6 +29,13 @@ Group ModAssets
     MiscObject Property OneTrimmerItem Auto Const Mandatory
 EndGroup
 
+Group ModSounds
+    Sound Property SndTrimmerTidy Auto Const
+    Sound Property SndTrimmerBit Auto Const
+    Sound Property SndTrimmerLot Auto Const
+    Sound Property SndTrimmerClean Auto Const
+EndGroup
+
 Group ModScripts
     Quest Property PlayerEventsQuest Auto Const
     {BBS_PlayerEvents; carries the player's item-added/removed alias.}
@@ -696,6 +703,7 @@ Function ShowTrimmerMenu()
     EndIf
 
     Debug.Notification(TrimStartLine())
+    PlayTrimmerSound(choice)
 
     If cost > 0 && cellForm != None
         p.RemoveItem(cellForm, cost, False)
@@ -744,6 +752,31 @@ String Function TrimEndLine()
     lines[3] = "Whew! The garden is under control! For now..."
     lines[4] = "Huh, not bad. Not bad at all!"
     Return lines[Utility.RandomInt(0, lines.Length - 1)]
+EndFunction
+
+Sound Function TrimmerSoundForChoice(Int aiChoice)
+    If aiChoice == 0
+        Return SndTrimmerTidy
+    ElseIf aiChoice == 1
+        Return SndTrimmerBit
+    ElseIf aiChoice == 2
+        Return SndTrimmerLot
+    ElseIf aiChoice == 3
+        Return SndTrimmerClean
+    EndIf
+    Return None
+EndFunction
+
+Function PlayTrimmerSound(Int aiChoice)
+    Sound s = TrimmerSoundForChoice(aiChoice)
+    If s == None
+        Return
+    EndIf
+    Actor p = Game.GetPlayer()
+    If p == None
+        Return
+    EndIf
+    s.Play(p)
 EndFunction
 
 String Function ShedFlavorMessage()
