@@ -15,8 +15,8 @@
     "18", "06", "13", "14", "21", "07", "08", "10", "20"
   ],
   "growth_shortest_to_longest": [
-    "20", "10", "08", "07", "21", "14", "13", "06", "18", "19",
-    "11", "12", "22", "09", "04", "16", "05", "02", "01"
+    "20", "10", "08", "14", "07", "13", "06", "18", "12", "11",
+    "21", "22", "09", "16", "19", "04", "05", "02", "01"
   ],
-  "notes": "Pubic4blond/brun/ginger share the same 25 Pubic_* textures; colour is in the .BGEM. BodyHair_* is full-body hair and is excluded."
+  "notes": "Pubic4blond/brun/ginger share the same 25 Pubic_* textures; colour is in the .BGEM. BodyHair_* is full-body hair and is excluded. Growth order was tuned from in-game screenshots; reference_longest_to_shortest is the original pack reference."
 }
