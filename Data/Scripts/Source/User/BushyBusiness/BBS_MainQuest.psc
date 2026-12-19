@@ -11,6 +11,7 @@ Group Constants
     {MOD_VERSION drives the save-upgrade reconcile; MOD_VERSION_TEXT is display only.}
     Int Property GROWTH_TIMER = 1 AutoReadOnly
     Int Property TRIM_TIMER = 2 AutoReadOnly
+    Int Property END_TIMER = 3 AutoReadOnly
     Int Property FUSION_CELL_FORM = 792727 AutoReadOnly
     {AmmoFusionCell (0x000C1897) in Fallout4.esm}
     Int Property SHAVE_ITEM_FORM = 401319 AutoReadOnly
@@ -52,6 +53,8 @@ Int batteryCost = 1
 Bool bShaveItem = False
 Bool bTrimmerDropped = False
 Int pendingTarget = -1
+Int pendingChoice = -1
+Bool pendingEndLine = False
 Int trimDelay = 5
 Int savedVersion = 0
 Float growthDeadline = 0.0
@@ -80,6 +83,7 @@ Event OnQuestShutdown()
     UnregisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
     CancelTimerGameTime(GROWTH_TIMER)
     CancelTimer(TRIM_TIMER)
+    CancelTimer(END_TIMER)
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
@@ -87,7 +91,12 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
     EnsurePlayerEvents()
     ReadSettings()
     RebuildKnown()
+    Bool hadPending = pendingTarget >= 0
+    CancelTimer(END_TIMER)
     FinishPendingTrim()
+    If !hadPending && pendingEndLine
+        FinishTrimEndLine()
+    EndIf
 
     Int maxSteps = GetStepCount()
     If step > maxSteps
@@ -111,6 +120,8 @@ EndEvent
 Event OnTimer(Int aiTimerId)
     If aiTimerId == TRIM_TIMER
         FinishPendingTrim()
+    ElseIf aiTimerId == END_TIMER
+        FinishTrimEndLine()
     EndIf
 EndEvent
 
@@ -274,7 +285,10 @@ EndFunction
 
 Function ResetGrowth()
     CancelTimer(TRIM_TIMER)
+    CancelTimer(END_TIMER)
     pendingTarget = -1
+    pendingChoice = -1
+    pendingEndLine = False
     step = 0
     ClearKnownOverlays()
     uid = -1
@@ -703,7 +717,6 @@ Function ShowTrimmerMenu()
     EndIf
 
     Debug.Notification(TrimStartLine())
-    PlayTrimmerSound(choice)
 
     If cost > 0 && cellForm != None
         p.RemoveItem(cellForm, cost, False)
@@ -713,7 +726,11 @@ Function ShowTrimmerMenu()
         p.RemoveItem(shaveItem, 1, False)
     EndIf
 
+    CancelTimer(END_TIMER)
+    pendingEndLine = False
+
     pendingTarget = target
+    pendingChoice = choice
     If trimDelay > 0
         StartTimer(trimDelay as Float, TRIM_TIMER)
     Else
@@ -725,13 +742,41 @@ Function FinishPendingTrim()
     CancelTimer(TRIM_TIMER)
     If pendingTarget < 0 || bUninstalled
         pendingTarget = -1
+        pendingChoice = -1
+        If bUninstalled
+            pendingEndLine = False
+            CancelTimer(END_TIMER)
+        EndIf
         Return
     EndIf
+    Int choice = pendingChoice
+    pendingChoice = -1
     step = pendingTarget
     pendingTarget = -1
     ApplyCurrentStep(False)
-    Debug.Notification(TrimEndLine())
     StartGrowthTimer()
+
+    Sound snd = TrimmerSoundForChoice(choice)
+    Float clipLength = TrimmerSoundLength(choice)
+    Actor p = Game.GetPlayer()
+    If snd != None && clipLength > 0.0
+        If p != None
+            snd.Play(p)
+        EndIf
+        pendingEndLine = True
+        StartTimer(clipLength, END_TIMER)
+    Else
+        Debug.Notification(TrimEndLine())
+    EndIf
+EndFunction
+
+Function FinishTrimEndLine()
+    CancelTimer(END_TIMER)
+    If !pendingEndLine
+        Return
+    EndIf
+    pendingEndLine = False
+    Debug.Notification(TrimEndLine())
 EndFunction
 
 String Function TrimStartLine()
@@ -767,16 +812,17 @@ Sound Function TrimmerSoundForChoice(Int aiChoice)
     Return None
 EndFunction
 
-Function PlayTrimmerSound(Int aiChoice)
-    Sound s = TrimmerSoundForChoice(aiChoice)
-    If s == None
-        Return
+Float Function TrimmerSoundLength(Int aiChoice)
+    If aiChoice == 0
+        Return 0.75
+    ElseIf aiChoice == 1
+        Return 0.95
+    ElseIf aiChoice == 2
+        Return 1.50
+    ElseIf aiChoice == 3
+        Return 2.22
     EndIf
-    Actor p = Game.GetPlayer()
-    If p == None
-        Return
-    EndIf
-    s.Play(p)
+    Return 0.0
 EndFunction
 
 String Function ShedFlavorMessage()
@@ -985,7 +1031,10 @@ Function Uninstall()
 
     CancelTimerGameTime(GROWTH_TIMER)
     CancelTimer(TRIM_TIMER)
+    CancelTimer(END_TIMER)
     pendingTarget = -1
+    pendingChoice = -1
+    pendingEndLine = False
     growthDeadline = 0.0
     bUninstalled = True
 
