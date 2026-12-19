@@ -18,6 +18,7 @@ Early development. The first implemented source is **PorcPubes**; other sources 
 - `Data/RD_BushyBusiness.esp` - ESL-flagged ESP plugin (light plugin; created in xEdit).
 - `tools/build.ps1` - compiles against the CK-free workbench.
 - `tools/data/porcpubes_playlist.json` - PorcPubes source-of-truth playlist.
+- `tools/rank_styles.py` - scores texture alpha coverage or in-game screenshot ROI darkness to rank styles (needs Pillow).
 
 ## Build
 Compile against the workbench at `E:\Workbench\Fallout4-Modding` (override with `-Workbench`):
