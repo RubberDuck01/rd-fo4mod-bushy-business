@@ -1,5 +1,9 @@
 # Rubber Duck's Bushy Business
 
+<p align="center">
+  <img src="docs/images/logo.jpg" alt="Rubber Duck's Bushy Business logo" width="220">
+</p>
+
 A configurable, standalone pubic-hair growth mod for **Fallout 4 1.10.163 (OG)**. Female player characters only. NSFW.
 
 > Glory to the bush!
@@ -11,6 +15,8 @@ A configurable, standalone pubic-hair growth mod for **Fallout 4 1.10.163 (OG)**
 - Game version: **Fallout 4 1.10.163 (OG)** — developed and tested on OG; NG/AE versions are not supported.
 - Sources: **PorcPubes** (Blonde / Brunette / Ginger) and **Pubes Forever**
 - Release pages: Nexus Mods and LoversLab (see `docs/nexus.html` and `docs/loverslab.html`)
+
+![Rubber Duck's Bushy Business banner](docs/images/banner.jpg)
 
 ## Requirements
 
@@ -155,3 +161,7 @@ python tools\rank_styles.py screenshots "<screenshot folder>" --roi 1180 830 136
 - **Assimilation** — trimmer sound clips derived from `Sound\FX\Assimilation\ElectricTrimmer16bit.wav` — **[PLACEHOLDER: credit / permission pending]**.
 - Fallout 4 and Creation Engine are trademarks/works of Bethesda Softworks / ZeniMax Media.
 - Code in this repository is MIT-licensed (see `LICENSE`).
+
+<p align="center">
+  <img src="docs/images/red_star.png" alt="Red star" width="120">
+</p>
