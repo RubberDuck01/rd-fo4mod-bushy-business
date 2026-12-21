@@ -56,8 +56,8 @@
         },
         {
           "id": "iHoursPerStep:Growth",
-          "text": "Hours Per Step",
-          "help": "In-game hours between growth steps. Step counts differ per source (PorcPubes 19, Pubes Forever 15).",
+          "text": "Hours per growth (style)",
+          "help": "Pubic hair grows every X in-game hours. Default: 24 (1 full in-game day)",
           "type": "slider",
           "valueOptions": {
             "min": 1,
@@ -95,7 +95,7 @@
         },
         {
           "text": "Reset Growth",
-          "help": "Remove the current overlay and return to step 0.",
+          "help": "Removes current style and starts growing anew (from 0 / no pubic hair onwards)",
           "type": "button",
           "action": {
             "type": "CallFunction",

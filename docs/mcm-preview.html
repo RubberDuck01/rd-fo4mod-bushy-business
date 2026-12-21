@@ -287,8 +287,8 @@
           </div>
         </div>
 
-        <div class="row" data-help="In-game hours between growth steps. Step counts differ per source (PorcPubes 19, Pubes Forever 15).">
-          <div class="label">Hours Per Step <span class="id">iHoursPerStep:Growth</span></div>
+        <div class="row" data-help="Pubic hair grows every X in-game hours. Default: 24 (1 full in-game day)">
+          <div class="label">Hours per growth (style) <span class="id">iHoursPerStep:Growth</span></div>
           <div class="control">
             <input type="range" min="1" max="168" step="1" value="24" data-unit="h">
             <output>24h</output>
@@ -307,7 +307,7 @@
           <div class="control"><button class="action" data-function="QuickStart">Run</button></div>
         </div>
 
-        <div class="row" data-help="Remove the current overlay and return to step 0.">
+        <div class="row" data-help="Removes current style and starts growing anew (from 0 / no pubic hair onwards)">
           <div class="label">Reset Growth</div>
           <div class="control"><button class="action" data-function="ResetGrowth">Run</button></div>
         </div>
