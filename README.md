@@ -1,8 +1,6 @@
 # Rubber Duck's Bushy Business
 
-<p align="center">
-  <img src="docs/images/logo.jpg" alt="Rubber Duck's Bushy Business logo" width="220">
-</p>
+![Rubber Duck's Bushy Business banner](docs/images/banner.jpg)
 
 A configurable, standalone pubic-hair growth mod for **Fallout 4 1.10.163 (OG)**. Female player characters only. NSFW.
 
@@ -15,8 +13,6 @@ A configurable, standalone pubic-hair growth mod for **Fallout 4 1.10.163 (OG)**
 - Game version: **Fallout 4 1.10.163 (OG)** — developed and tested on OG; NG/AE versions are not supported.
 - Sources: **PorcPubes** (Blonde / Brunette / Ginger) and **Pubes Forever**
 - Release pages: Nexus Mods and LoversLab (see `docs/nexus.html` and `docs/loverslab.html`)
-
-![Rubber Duck's Bushy Business banner](docs/images/banner.jpg)
 
 ## Requirements
 
