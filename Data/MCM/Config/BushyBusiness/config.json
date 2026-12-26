@@ -6,7 +6,7 @@
   "content": [
     { "type": "spacer", "numLines": 2 },
     {
-      "text": "<p align='center'><b><font size='50'>RD Bushy Business</font></b></p>",
+      "text": "<p align='center'><b><font size='50'><i>Rubber Duck's</i><br>Bushy Business</font></b></p>",
       "html": true,
       "type": "text"
     },
