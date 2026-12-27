@@ -47,11 +47,12 @@ The mod will not do anything without one of these source plugins installed and e
 - Obtain by crafting at a chemistry station under **Utility** — Aluminum ×4, Circuitry ×4, Fiber optics ×2, Nuclear material ×2, Screws ×4, Springs ×3 — or via MCM → Trimmer → **(Cheat) Give OneTrimmer**. Scrap returns Aluminum ×2, Circuitry ×2, Fiber optics ×1, Nuclear material ×1, Screws ×4.
 - Use ritual: **drop it on the ground, then pick it up** to open the prompt (`Time for a shave?` → `Yes, power on!` / `Not yet`). Container transfers do not trigger it.
 - Menu (`How much should I shave off?`):
-  - `Just tidy it up` — 1 level
-  - `Take a bit off` — 3 levels
-  - `Take a lot off` — 6 levels
+  - `Just tidy it up` — 1 level (floors at style 1)
+  - `Take a bit off` — random 2–4 levels on Pubes Forever (15 steps) / 2–5 on PorcPubes (19 steps); never 1 level, floors at style 1
+  - `Take a lot off` — random 5–7 levels on Pubes Forever / 6–9 on PorcPubes; always stronger than Bit, floors at style 1
   - `Clean shave (take it all off)` — to step 0; requires 1 Cooking oil when enabled
   - `I changed my mind - let it grow!`
+- Bit/Lot amounts scale with the selected pack's playlist length (max 25% / 45%) and roll when the option is chosen; the rolled target is saved if you save during the shaving delay.
 - Trims floor at style 1; clean shave is the only route to 0. No partial charge: you pay for levels actually removed.
 - Costs fusion cells per level removed (MCM 0–5, default 1; 0 = free) + optional Cooking oil for clean shave. Cancelling costs nothing.
 - Configurable real-time shaving delay (MCM 0–10 s, default 5), random start/end lines, and one of four per-choice sound clips played when the style is applied; the end line appears after the clip finishes.

@@ -676,13 +676,26 @@ Function ShowTrimmerMenu()
         Return
     EndIf
 
+    Int maxSteps = GetStepCount()
+    Int bitMax = (maxSteps * 25 + 50) / 100
+    If bitMax < 3
+        bitMax = 3
+    EndIf
+    Int lotMax = (maxSteps * 45 + 50) / 100
+    If lotMax < 6
+        lotMax = 6
+    EndIf
+    If lotMax <= bitMax
+        lotMax = bitMax + 1
+    EndIf
+
     Int target = step
     If choice == 0
         target = step - 1
     ElseIf choice == 1
-        target = step - 3
+        target = step - Utility.RandomInt(2, bitMax)
     ElseIf choice == 2
-        target = step - 6
+        target = step - Utility.RandomInt(bitMax + 1, lotMax)
     ElseIf choice == 3
         target = 0
     Else
