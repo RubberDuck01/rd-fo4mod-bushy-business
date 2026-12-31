@@ -1,10 +1,10 @@
-"""Generate BBS_PorcPubesData.psc from tools/data/porcpubes_playlist.json."""
+"""Generate BBS_SourceData.psc from the per-package playlists in tools/data."""
 
 import json
 from pathlib import Path
 
 repo = Path(__file__).resolve().parents[1]
-data_path = repo / "tools" / "data" / "porcpubes_playlist.json"
+data_dir = repo / "tools" / "data"
 out_path = (
     repo
     / "Data"
@@ -12,29 +12,108 @@ out_path = (
     / "Source"
     / "User"
     / "BushyBusiness"
-    / "BBS_PorcPubesData.psc"
+    / "BBS_SourceData.psc"
 )
 
-data = json.loads(data_path.read_text(encoding="utf-8"))
-order = data["growth_shortest_to_longest"]
-prefixes = data["color_prefixes"]
+porc = json.loads((data_dir / "porcpubes_playlist.json").read_text(encoding="utf-8"))
+forever = json.loads((data_dir / "pubes_forever_playlist.json").read_text(encoding="utf-8"))
+
+COLOR_LABELS = [
+    ("blonde", "PorcPubes (Blonde)"),
+    ("brunette", "PorcPubes (Brunette)"),
+    ("ginger", "PorcPubes (Ginger)"),
+]
+
+sources = []
+for key, label in COLOR_LABELS:
+    prefix = porc["color_prefixes"][key]
+    sources.append(
+        {
+            "name": label,
+            "plugin": porc["plugin"],
+            "playlist": [f"{prefix}{n}" for n in porc["growth_shortest_to_longest"]],
+            # all 25 shapes per tint are known so excluded ones are cleared too
+            "known": [f"{prefix}{n}" for n in porc["all_shapes"]],
+        }
+    )
+
+sources.append(
+    {
+        "name": forever["source"],
+        "plugin": forever["plugin"],
+        "playlist": forever["growth_shortest_to_longest"],
+        "known": forever["known"],
+    }
+)
+
+known_all = []
+for src in sources:
+    for template in src["known"]:
+        if template not in known_all:
+            known_all.append(template)
 
 lines = [
-    "Scriptname BBS_PorcPubesData extends Quest",
+    "Scriptname BBS_SourceData extends Quest",
     "",
-    "; Generated from tools/data/porcpubes_playlist.json. Do not edit by hand.",
-    "; Growth order (shortest -> longest): " + ", ".join(order),
+    "; Generated from tools/data/porcpubes_playlist.json and",
+    "; tools/data/pubes_forever_playlist.json. Do not edit by hand.",
+    "; Re-run tools/generate_playlist.py.",
+    ";",
+]
+for i, src in enumerate(sources):
+    lines.append(f"; {i}: {src['name']} - {len(src['playlist'])} steps - {src['plugin']}")
+lines.append("")
+
+lines += [
+    "Int Function Count() global",
+    f"    Return {len(sources)}",
+    "EndFunction",
     "",
 ]
 
-for func, key in (("Blonde", "blonde"), ("Brunette", "brunette"), ("Ginger", "ginger")):
-    lines.append(f"String[] Function {func}() global")
-    lines.append(f"    String[] a = new String[{len(order)}]")
-    for i, num in enumerate(order):
-        lines.append(f'    a[{i}] = "{prefixes[key]}{num}"')
-    lines.append("    Return a")
-    lines.append("EndFunction")
-    lines.append("")
+lines.append("String Function Name(Int i) global")
+for i, src in enumerate(sources[:-1]):
+    kw = "If" if i == 0 else "ElseIf"
+    lines.append(f"    {kw} i == {i}")
+    lines.append(f'        Return "{src["name"]}"')
+lines.append("    EndIf")
+lines.append(f'    Return "{sources[-1]["name"]}"')
+lines += ["EndFunction", ""]
+
+lines.append("String Function Plugin(Int i) global")
+for i, src in enumerate(sources[:-1]):
+    kw = "If" if i == 0 else "ElseIf"
+    lines.append(f"    {kw} i == {i}")
+    lines.append(f'        Return "{src["plugin"]}"')
+lines.append("    EndIf")
+lines.append(f'    Return "{sources[-1]["plugin"]}"')
+lines += ["EndFunction", ""]
+
+lines.append("String[] Function Playlist(Int i) global")
+for i, src in enumerate(sources):
+    kw = "If" if i == 0 else "ElseIf"
+    lines.append(f"    {kw} i == {i}")
+    lines.append(f"        String[] a{i} = new String[{len(src['playlist'])}]")
+    for j, template in enumerate(src["playlist"]):
+        lines.append(f'        a{i}[{j}] = "{template}"')
+    lines.append(f"        Return a{i}")
+lines.append("    EndIf")
+lines.append("")
+lines.append(f"    String[] fallback = new String[{len(sources[0]['playlist'])}]")
+for j, template in enumerate(sources[0]["playlist"]):
+    lines.append(f'    fallback[{j}] = "{template}"')
+lines.append("    Return fallback")
+lines += ["EndFunction", ""]
+
+lines.append("String[] Function KnownAll() global")
+lines.append(f"    String[] k = new String[{len(known_all)}]")
+for i, template in enumerate(known_all):
+    lines.append(f'    k[{i}] = "{template}"')
+lines.append("    Return k")
+lines.append("EndFunction")
+lines.append("")
 
 out_path.write_text("\n".join(lines), encoding="utf-8")
 print(out_path)
+print(f"{len(sources)} sources, playlists: " + ", ".join(str(len(s['playlist'])) for s in sources))
+print(f"{len(known_all)} known templates")

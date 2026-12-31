@@ -7,11 +7,14 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# Resolve path overrides before Push-Location changes the working directory.
+$Workbench = [System.IO.Path]::GetFullPath($Workbench)
+if (-not $GameScripts) { $GameScripts = Join-Path $Workbench "game-scripts" }
+$GameScripts = [System.IO.Path]::GetFullPath($GameScripts)
+
 $repo = Split-Path -Parent $PSScriptRoot
 $src  = Join-Path $repo "Data\Scripts\Source\User\BushyBusiness"
 $out  = Join-Path $repo "Data\Scripts"
-
-if (-not $GameScripts) { $GameScripts = Join-Path $Workbench "game-scripts" }
 
 $compiler = Join-Path $Workbench "tools\Papyrus Compiler\PapyrusCompiler.exe"
 $flags    = Join-Path $GameScripts "Base\Institute_Papyrus_Flags.flg"

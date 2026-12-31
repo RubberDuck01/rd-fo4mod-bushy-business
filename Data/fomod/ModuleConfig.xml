@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+    <moduleName>Rubber Duck's Bushy Business</moduleName>
+    <moduleImage path="fomod\images\banner.jpg" showImage="true" />
+
+    <installSteps order="Explicit">
+        <installStep name="Welcome">
+            <optionalFileGroups order="Explicit">
+                <group name="Welcome to Rubber Duck's Bushy Business" type="SelectAll">
+                    <plugins order="Explicit">
+                        <plugin name="Thanks for downloading!">
+                            <description><![CDATA[Thanks for downloading Rubber Duck's Bushy Business!
+
+This installer will set up the plugin, compiled scripts, MCM configuration and trimmer sounds.
+
+Requirements:
+• Fallout 4 1.10.163 (OG)
+• F4SE
+• MCM
+• LooksMenu
+• At least one supported source plugin:
+   • PorcPubes (porcPubes.esp)
+   • Pubes Forever (lnrLMFO4AllInOne-PubesForeverOverlays.esl)
+
+Both PorcPubes and Pubes Forever are supported. The mod will not do anything without one of these source plugins installed and enabled.
+
+Note: This mod has been developed and tested on the original (OG) game version. It may or may not work on NG/AE versions, and since I run OG, I cannot provide support for any version other than OG. Thanks for understanding!
+
+Click Next to choose optional components.]]></description>
+                            <image path="fomod\images\banner.jpg" />
+                            <conditionFlags>
+                                <flag name="welcome">seen</flag>
+                            </conditionFlags>
+                            <typeDescriptor>
+                                <type name="Required" />
+                            </typeDescriptor>
+                        </plugin>
+                    </plugins>
+                </group>
+            </optionalFileGroups>
+        </installStep>
+
+        <installStep name="Install mod">
+            <optionalFileGroups order="Explicit">
+                <group name="Installation options" type="SelectAny">
+                    <plugins order="Explicit">
+                        <plugin name="Install Bushy Business">
+                            <description>Installs the Bushy Business mod.</description>
+                            <image path="fomod\images\banner.jpg" />
+                            <files>
+                                <file source="RD_BushyBusiness.esp" destination="RD_BushyBusiness.esp" />
+                                <file source="Scripts\BBS_MainQuest.pex" destination="Scripts\BBS_MainQuest.pex" />
+                                <file source="Scripts\BBS_PlayerEventsScript.pex" destination="Scripts\BBS_PlayerEventsScript.pex" />
+                                <file source="Scripts\BBS_SourceData.pex" destination="Scripts\BBS_SourceData.pex" />
+                                <folder source="MCM" destination="MCM" />
+                                <folder source="Sound" destination="Sound" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Required" />
+                            </typeDescriptor>
+                        </plugin>
+
+                        <plugin name="Also install .psc source files (for modders)">
+                            <description>OPTIONAL: Installs the (uncompiled) script source files. Source code can also be found on my GitHub: https://github.com/RubberDuck01/rd-fo4mod-bushy-business</description>
+                            <image path="fomod\images\banner.jpg" />
+                            <files>
+                                <folder source="Scripts\Source" destination="Scripts\Source" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Optional" />
+                            </typeDescriptor>
+                        </plugin>
+                    </plugins>
+                </group>
+            </optionalFileGroups>
+        </installStep>
+    </installSteps>
+</config>

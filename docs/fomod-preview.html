@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RD Bushy Business - FOMOD preview</title>
+<style>
+  :root {
+    --bg: #050d08;
+    --panel: #08150d;
+    --line: #1d5c37;
+    --line-soft: #16452a;
+    --green: #7dffb0;
+    --green-bright: #b6ffd4;
+    --green-dim: #5aa377;
+    --green-dark: #0f3a22;
+    --amber: #ffd479;
+    --amber-dim: #8a6f33;
+    --red: #e06c5c;
+    --badge: #0c2a19;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #0c2416 0%, #050d08 55%, #020604 100%);
+    color: var(--green);
+    font-family: Consolas, "Lucida Console", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 26px 22px 80px;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.15) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+    z-index: 5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+
+  header.top {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(10,30,18,.94), rgba(4,12,7,.97));
+    padding: 18px 22px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 60px rgba(0,255,110,.06) inset;
+    border-bottom: 0;
+  }
+  .title {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--green-bright);
+    text-transform: uppercase;
+    text-shadow: 0 0 14px rgba(125,255,176,.30);
+  }
+  .sub { color: var(--green-dim); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+  .tools { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; color: var(--green-dim); font-size: 12px; }
+  .tools label { cursor: pointer; user-select: none; }
+  .tools input { accent-color: #2cff83; vertical-align: -2px; }
+  .badge {
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    letter-spacing: 1px;
+    color: var(--green);
+    background: var(--badge);
+    white-space: nowrap;
+  }
+
+  .dialog {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(10,30,18,.92), rgba(4,12,7,.97));
+    box-shadow: 0 0 80px rgba(0,255,110,.06) inset, 0 0 40px rgba(0,0,0,.8);
+  }
+  .dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(0,0,0,.25);
+    color: var(--green-bright);
+    letter-spacing: 1px;
+    font-size: 13px;
+  }
+  .dialog-bar .win-title { text-transform: uppercase; letter-spacing: 2px; }
+  .dialog-bar .win-dots { color: var(--green-dim); letter-spacing: 6px; }
+
+  .modinfo {
+    display: grid;
+    grid-template-columns: minmax(260px, 2fr) minmax(150px, 1fr) minmax(90px, .6fr) minmax(90px, auto);
+    gap: 12px 16px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line-soft);
+    background: rgba(0,0,0,.15);
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label { color: var(--green-dim); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+  .field .value {
+    border: 1px solid var(--line-soft);
+    background: #040b06;
+    color: var(--green-bright);
+    padding: 6px 9px;
+    min-height: 30px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+  }
+  .field a { color: var(--green-bright); text-decoration: underline; text-underline-offset: 2px; }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, .95fr);
+    min-height: 500px;
+  }
+  .left-pane { padding: 16px 18px 18px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .right-pane {
+    border-left: 1px solid var(--line-soft);
+    background: rgba(0,0,0,.2);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .pane-label { color: var(--green-dim); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+
+  .step-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .step-tab {
+    all: unset;
+    cursor: pointer;
+    border: 1px solid var(--line-soft);
+    padding: 5px 10px;
+    color: var(--green-dim);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: #06120b;
+  }
+  .step-tab:hover { color: var(--green-bright); border-color: var(--line); }
+  .step-tab.active {
+    color: var(--green-bright);
+    border-color: #2cff83;
+    background: rgba(44,255,131,.10);
+    box-shadow: 0 0 12px rgba(44,255,131,.12);
+  }
+
+  .page { display: none; flex-direction: column; gap: 12px; }
+  .page.active { display: flex; }
+  .group {
+    border: 1px solid var(--line);
+    padding: 10px 14px 12px;
+    background: rgba(0,0,0,.14);
+  }
+  .group-title {
+    color: var(--green-bright);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .xml-tag {
+    display: none;
+    color: #6fbf8e;
+    border: 1px solid var(--line-soft);
+    padding: 0 5px;
+    font-size: 10px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  body.show-xml .xml-tag { display: inline-block; }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 4px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .choice:hover { background: rgba(125,255,176,.05); }
+  .choice.selected { background: rgba(44,255,131,.09); box-shadow: inset 2px 0 0 #2cff83; }
+  .choice input { accent-color: #2cff83; pointer-events: none; }
+  .choice.required { color: var(--green-bright); cursor: default; }
+  .choice.optional { color: var(--green); }
+  .choice .note { color: var(--green-dim); font-size: 11px; margin-left: auto; white-space: nowrap; }
+
+  .description-box {
+    border: 1px solid var(--line-soft);
+    background: #040b06;
+    padding: 11px 13px;
+    color: var(--green);
+    min-height: 150px;
+    max-height: 260px;
+    overflow: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .description-box p { margin: 0 0 8px; }
+  .description-box p:last-child { margin-bottom: 0; }
+  .description-box ul { margin: 4px 0 8px; padding-left: 20px; }
+  .description-box li { margin: 1px 0; }
+  .description-box .sub-list { margin: 2px 0 4px; padding-left: 20px; list-style-type: circle; color: var(--green-dim); }
+  .description-box a { color: var(--green-bright); text-decoration: underline; text-underline-offset: 2px; }
+
+  .shot-wrap {
+    border: 1px solid var(--line-soft);
+    background: #020604;
+    padding: 8px;
+    position: relative;
+  }
+  .shot-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 330px;
+    object-fit: contain;
+    border: 1px solid rgba(125,255,176,.10);
+  }
+  .shot-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .shot-caption { color: var(--green-dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ghost-btn {
+    all: unset;
+    cursor: pointer;
+    border: 1px solid var(--line-soft);
+    padding: 4px 9px;
+    color: var(--green-dim);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .ghost-btn:hover { color: var(--green-bright); border-color: var(--line); }
+  .mock-note {
+    margin-top: auto;
+    color: var(--green-dim);
+    font-size: 11px;
+    border-left: 2px solid var(--line);
+    padding-left: 9px;
+    line-height: 1.55;
+  }
+  .mock-note code { color: var(--green); }
+
+  .dialog-footer {
+    border-top: 1px solid var(--line);
+    background: rgba(0,0,0,.25);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-help { color: var(--green-dim); font-size: 11px; letter-spacing: 1px; }
+  .footer-help b { color: var(--green); font-weight: 400; }
+  .nav-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  button.action {
+    all: unset;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    color: var(--green);
+    padding: 6px 16px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: #06120b;
+  }
+  button.action:hover:not(:disabled) { background: rgba(125,255,176,.10); color: var(--green-bright); }
+  button.action:disabled { opacity: .35; cursor: default; }
+  button.action.primary {
+    color: #06120b;
+    background: var(--green);
+    border-color: var(--green);
+    font-weight: 700;
+    box-shadow: 0 0 14px rgba(125,255,176,.22);
+  }
+  button.action.primary:hover:not(:disabled) { background: var(--green-bright); color: #06120b; }
+
+  .notes {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .note-card {
+    border: 1px solid var(--line-soft);
+    background: rgba(8,21,13,.75);
+    padding: 11px 13px;
+    color: var(--green-dim);
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .note-card b { color: var(--green-bright); font-weight: 400; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 4px; font-size: 10px; }
+  .note-card code { color: var(--green); }
+
+  #toast {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    background: #0a2415;
+    border: 1px solid #2cff83;
+    color: var(--green-bright);
+    padding: 12px 16px;
+    font-size: 13px;
+    max-width: 420px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;
+    z-index: 20;
+    box-shadow: 0 0 24px rgba(44,255,131,.18);
+  }
+  #toast.visible { opacity: 1; transform: translateY(0); }
+
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(0,0,0,.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    cursor: zoom-out;
+  }
+  #lightbox.visible { display: flex; }
+  #lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border: 1px solid var(--line);
+    box-shadow: 0 0 60px rgba(0,0,0,.9);
+  }
+
+  @media (max-width: 880px) {
+    .workspace { grid-template-columns: 1fr; }
+    .right-pane { border-left: 0; border-top: 1px solid var(--line-soft); }
+    .modinfo { grid-template-columns: 1fr 1fr; }
+    .notes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="title">Rubber Duck's Bushy Business</h1>
+      <div class="sub">Glory to the bush! &middot; Version 1.0.0 &middot; MO2 FOMOD installer preview</div>
+    </div>
+    <div class="tools">
+      <label><input type="checkbox" id="showXml"> show FOMOD details</label>
+      <span class="badge">mockup</span>
+    </div>
+  </header>
+
+  <div class="dialog">
+    <div class="dialog-bar">
+      <span class="win-title">Rubber Duck's Bushy Business</span>
+      <span class="win-dots">&middot; &middot; &middot;</span>
+    </div>
+
+    <div class="modinfo">
+      <div class="field">
+        <label>Mod name</label>
+        <div class="value">Rubber Duck's Bushy Business</div>
+      </div>
+      <div class="field">
+        <label>Author</label>
+        <div class="value">Rubber Duck</div>
+      </div>
+      <div class="field">
+        <label>Version</label>
+        <div class="value">1.0.0</div>
+      </div>
+      <div class="field">
+        <label>Website</label>
+        <div class="value"><a href="https://github.com/RubberDuck01" target="_blank" rel="noreferrer">Link</a></div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="left-pane">
+        <div class="pane-label">Installation steps</div>
+        <div class="step-tabs" id="stepTabs">
+          <button class="step-tab active" data-step="welcome">1. Welcome</button>
+          <button class="step-tab" data-step="install">2. Install mod</button>
+        </div>
+
+        <!-- STEP 1 -->
+        <section class="page active" id="page-welcome">
+          <div class="group">
+            <div class="group-title">
+              Welcome to Rubber Duck's Bushy Business
+              <span class="xml-tag">group type="SelectAll"</span>
+            </div>
+            <div class="choice required selected" data-desc="welcome">
+              <input type="checkbox" checked disabled aria-label="Thanks for downloading!">
+              <span>Thanks for downloading!</span>
+              <span class="note">required</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="page" id="page-install">
+          <div class="group">
+            <div class="group-title">
+              Installation options
+              <span class="xml-tag">group type="SelectAny"</span>
+            </div>
+            <div class="choice required selected" data-desc="core">
+              <input type="checkbox" checked disabled aria-label="Install Bushy Business">
+              <span>Install Bushy Business</span>
+              <span class="note">required</span>
+            </div>
+            <div class="choice optional" data-desc="source" id="sourceChoice">
+              <input type="checkbox" id="sourceCheck" aria-label="Also install .psc source files (for modders)">
+              <span>Also install .psc source files (for modders)</span>
+              <span class="note">optional</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="pane-label" style="margin-top:2px;">Description</div>
+        <div class="description-box" id="description"></div>
+      </div>
+
+      <div class="right-pane">
+        <div class="pane-label">Preview image</div>
+        <div class="shot-wrap">
+          <img id="previewImage" src="../Data/fomod/images/banner.jpg" alt="Rubber Duck's Bushy Business installer banner">
+        </div>
+        <div class="shot-actions">
+          <span class="shot-caption">fomod\images\banner.jpg</span>
+          <button class="ghost-btn" id="expandImage">Expand</button>
+        </div>
+        <div class="mock-note">
+          Mockup of <code>Data/fomod/ModuleConfig.xml</code> + <code>Info.xml</code>.<br><br>
+          MO2 shows the per-plugin <code>&lt;image&gt;</code> on the right; it ignores <code>moduleImage</code>.
+          Both steps and all three plugins use the same 16:9 banner copy (1024&times;576 JPG).
+          Nothing here installs files.
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <span class="footer-help">Step <b id="stepCounter">1 of 2</b> &middot; Click optional choices to select them.</span>
+      <div class="nav-buttons">
+        <button class="action" id="prevBtn" disabled>Previous</button>
+        <button class="action primary" id="nextBtn">Next</button>
+        <button class="action" id="cancelBtn">Cancel</button>
+        <button class="action" id="manualBtn">Manual</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note-card">
+      <b>Step 1 &middot; Welcome</b>
+      Banner + thanks text with the exact requirements. Single required item in a <code>SelectAll</code> group (avoids MO2's single-plugin <code>SelectExactlyOne</code> warning).
+    </div>
+    <div class="note-card">
+      <b>Step 2 &middot; Install mod</b>
+      Core files are checked and greyed out (<code>Required</code>): ESP, three <code>.pex</code> files, MCM config and four trimmer WAVs.
+    </div>
+    <div class="note-card">
+      <b>Optional source scripts</b>
+      <code>Optional</code> checkbox, unchecked by default: adds <code>Scripts\Source\User\BushyBusiness\*.psc</code>. Not needed to play.
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="lightbox"><img src="../Data/fomod/images/banner.jpg" alt="Expanded installer banner"></div>
+
+<script>
+  const descriptions = {
+    welcome: `
+      <p>Thanks for downloading Rubber Duck's Bushy Business!</p>
+      <p>This installer will set up the plugin, compiled scripts, MCM configuration and trimmer sounds.</p>
+      <p>Requirements:</p>
+      <ul>
+        <li>Fallout 4 1.10.163 (OG)</li>
+        <li>F4SE</li>
+        <li>MCM</li>
+        <li>LooksMenu</li>
+        <li>At least one supported source plugin:
+          <ul class="sub-list">
+            <li>PorcPubes (porcPubes.esp)</li>
+            <li>Pubes Forever (lnrLMFO4AllInOne-PubesForeverOverlays.esl)</li>
+          </ul>
+        </li>
+      </ul>
+      <p>Both PorcPubes and Pubes Forever are supported. The mod will not do anything without one of these source plugins installed and enabled.</p>
+      <p>Note: This mod has been developed and tested on the original (OG) game version. It may or may not work on NG/AE versions, and since I run OG, I cannot provide support for any version other than OG. Thanks for understanding!</p>
+      <p>Click Next to choose optional components.</p>
+    `,
+    core: `
+      <p>Installs the Bushy Business mod.</p>
+    `,
+    source: `
+      <p>OPTIONAL: Installs the (uncompiled) script source files. Source code can also be found on my GitHub: <a href="https://github.com/RubberDuck01/rd-fo4mod-bushy-business" target="_blank" rel="noreferrer">https://github.com/RubberDuck01/rd-fo4mod-bushy-business</a></p>
+    `
+  };
+
+  const stepOrder = ["welcome", "install"];
+  let currentStep = "welcome";
+  let selectedChoice = "welcome";
+
+  const descriptionEl = document.getElementById("description");
+  const stepCounter = document.getElementById("stepCounter");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const sourceCheck = document.getElementById("sourceCheck");
+  const sourceChoice = document.getElementById("sourceChoice");
+  const toast = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+  }
+
+  function selectChoice(key) {
+    selectedChoice = key;
+    document.querySelectorAll(".choice").forEach(el => {
+      el.classList.toggle("selected", el.dataset.desc === key);
+    });
+    descriptionEl.innerHTML = descriptions[key] || "";
+    descriptionEl.scrollTop = 0;
+  }
+
+  function showStep(step) {
+    currentStep = step;
+    document.querySelectorAll(".step-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.step === step);
+    });
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.toggle("active", page.id === "page-" + step);
+    });
+    stepCounter.textContent = (stepOrder.indexOf(step) + 1) + " of " + stepOrder.length;
+    prevBtn.disabled = stepOrder.indexOf(step) === 0;
+    nextBtn.textContent = step === stepOrder[stepOrder.length - 1] ? "Install" : "Next";
+    if (step === "welcome") {
+      selectChoice("welcome");
+    } else {
+      selectChoice(sourceCheck.checked ? "source" : "core");
+    }
+  }
+
+  document.querySelectorAll(".step-tab").forEach(btn => {
+    btn.addEventListener("click", () => showStep(btn.dataset.step));
+  });
+
+  document.querySelectorAll(".choice").forEach(el => {
+    el.addEventListener("mouseenter", () => {
+      if (currentStep === "install" && el.id === "sourceChoice" && !sourceCheck.checked) return;
+      if (currentStep === "install" && el.dataset.desc === "core" && sourceCheck.checked) return;
+      selectChoice(el.dataset.desc);
+    });
+    el.addEventListener("click", (e) => {
+      if (el.id === "sourceChoice") {
+        if (e.target !== sourceCheck) sourceCheck.checked = !sourceCheck.checked;
+        selectChoice(sourceCheck.checked ? "source" : "core");
+      } else {
+        selectChoice(el.dataset.desc);
+      }
+    });
+  });
+
+  sourceCheck.addEventListener("change", () => {
+    selectChoice(sourceCheck.checked ? "source" : "core");
+  });
+
+  prevBtn.addEventListener("click", () => {
+    const i = stepOrder.indexOf(currentStep);
+    if (i > 0) showStep(stepOrder[i - 1]);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    const i = stepOrder.indexOf(currentStep);
+    if (i < stepOrder.length - 1) {
+      showStep(stepOrder[i + 1]);
+    } else {
+      showToast("Mock install complete" + (sourceCheck.checked ? " (with Papyrus source scripts)" : " (core files only)") + ".");
+    }
+  });
+
+  document.getElementById("cancelBtn").addEventListener("click", () => {
+    showToast("Mock: installer cancelled; no files installed.");
+  });
+  document.getElementById("manualBtn").addEventListener("click", () => {
+    showToast("Mock: manual installation requested.");
+  });
+
+  document.getElementById("showXml").addEventListener("change", (e) => {
+    document.body.classList.toggle("show-xml", e.target.checked);
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  document.getElementById("expandImage").addEventListener("click", () => {
+    lightbox.classList.add("visible");
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("visible"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") lightbox.classList.remove("visible");
+  });
+
+  showStep("welcome");
+</script>
+</body>
+</html>

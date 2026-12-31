@@ -1,17 +1,22 @@
 {
   "modName": "BushyBusiness",
-  "displayName": "Bushy Business",
+  "displayName": "RD Bushy Business",
   "minMcmVersion": 6,
   "pluginRequirements": ["RD_BushyBusiness.esp"],
   "content": [
     { "type": "spacer", "numLines": 2 },
     {
-      "text": "<p align='center'><b><font size='50'>Bushy Business</font></b></p>",
+      "text": "<p align='center'><b><font size='50'><i>Rubber Duck's</i><br>Bushy Business</font></b></p>",
       "html": true,
       "type": "text"
     },
     {
-      "text": "<p align='center'><font size='24'>Configurable pubic-hair growth</font></p>",
+      "text": "<p align='center'><font size='24'>Glory to the bush!</font></p>",
+      "html": true,
+      "type": "text"
+    },
+    {
+      "text": "<p align='center'><font size='16' color='#888888'>Version 1.0.0</font></p>",
       "html": true,
       "type": "text"
     },
@@ -29,29 +34,30 @@
         { "type": "spacer" },
         {
           "id": "bEnable:Growth",
-          "text": "Enable Growth",
+          "text": "Enable Pubic Hair Growth",
           "help": "Toggles the growth timer. Disabling does not remove the current style.",
           "type": "switcher",
           "valueOptions": { "sourceType": "ModSettingBool" }
         },
         {
           "id": "iSource:Growth",
-          "text": "Pubic Hair Source",
-          "help": "PorcPubes colour set. All three use the same 19 styles; only the tint differs.",
+          "text": "Pubic Hair Source Mod",
+          "help": "Which overlay mod you'd like pubic hair applied from. PorcPubes = 19 supported styles, 3 variants; Pubes Forever = 15 supported styles.",
           "type": "dropdown",
           "valueOptions": {
             "options": [
               "PorcPubes (Blonde)",
               "PorcPubes (Brunette)",
-              "PorcPubes (Ginger)"
+              "PorcPubes (Ginger)",
+              "Pubes Forever"
             ],
             "sourceType": "ModSettingInt"
           }
         },
         {
           "id": "iHoursPerStep:Growth",
-          "text": "Hours Per Step",
-          "help": "In-game hours between growth steps. 19 steps total.",
+          "text": "Hours per growth (style)",
+          "help": "Pubic hair grows every X in-game hours. Default: 24 (1 full in-game day)",
           "type": "slider",
           "valueOptions": {
             "min": 1,
@@ -60,13 +66,6 @@
             "sourceType": "ModSettingInt"
           }
         },
-        {
-          "id": "bNotify:Growth",
-          "text": "Notifications",
-          "help": "Show a notification when the style changes.",
-          "type": "switcher",
-          "valueOptions": { "sourceType": "ModSettingBool" }
-        },
         { "type": "spacer" },
         {
           "text": "Actions",
@@ -74,7 +73,7 @@
         },
         {
           "text": "Grow Now",
-          "help": "Advance one step immediately and restart the timer.",
+          "help": "Advance one style and restart the timer.",
           "type": "button",
           "action": {
             "type": "CallFunction",
@@ -84,14 +83,215 @@
           }
         },
         {
+          "text": "Quick Start",
+          "help": "Adopts a recognised existing style from any supported pack (mapped by percentage), or picks a random style if none is found.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "QuickStart"
+          }
+        },
+        {
           "text": "Reset Growth",
-          "help": "Remove the current PorcPubes overlay and return to step 0.",
+          "help": "Removes current style and starts growing anew (from 0 / no pubic hair onwards)",
           "type": "button",
           "action": {
             "type": "CallFunction",
             "form": "RD_BushyBusiness.esp|800",
             "scriptName": "BBS_MainQuest",
             "function": "ResetGrowth"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Trimmer",
+      "content": [
+        {
+          "text": "<p align='center'><b><font size='24'>Trimmer</font></b></p>",
+          "html": true,
+          "type": "text"
+        },
+        {
+          "text": "The OneTrimmer is a state-of-the-art shaver developed by Red Star Ltd. It consumes fusion energy in the form of compact fusion cells. Red Star's OneTrimmer spares no hair, but due to its shaving power Red Star Ltd. strongly recommends applying shave-grade oils to the area you intend to shave beforehand. Red Star Ltd. is not responsible for any harm done to yourself for using the OneTrimmer without the shave-grade oils. Warranty does not cover improper usage of the OneTrimmer.",
+          "html": false,
+          "type": "text"
+        },
+        { "type": "spacer" },
+        {
+          "text": "OneTrimmer by Red Star Ltd.",
+          "type": "section"
+        },
+        {
+          "text": "(Cheat) Give OneTrimmer",
+          "help": "(Cheat) Adds OneTrimmer to your inventory (MISC). Drop it and pick it up to use it.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "GiveTrimmer"
+          }
+        },
+        { "type": "spacer" },
+        {
+          "text": "Settings",
+          "type": "section"
+        },
+        {
+          "id": "iBatteryCost:Trimmer",
+          "text": "Fusion Cells consumed per Style",
+          "help": "How many fusion cells OneTrimmer uses per style. 0 makes shaving/trimming free. Default: 1",
+          "type": "slider",
+          "valueOptions": {
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "sourceType": "ModSettingInt"
+          }
+        },
+        {
+          "id": "bShaveItem:Trimmer",
+          "text": "Require (Cooking) oil for Clean shaving",
+          "help": "Shaving all pubic hair off consumes 1 Cooking Oil. Default: On",
+          "type": "switcher",
+          "valueOptions": { "sourceType": "ModSettingBool" }
+        },
+        {
+          "id": "iTrimDelay:Trimmer",
+          "text": "Shaving delay (seconds)",
+          "help": "How long the mod waits before applying overlays. Set to 0 only if you disabled notifications. Default: 5",
+          "type": "slider",
+          "valueOptions": {
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "sourceType": "ModSettingInt"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Radiation",
+      "content": [
+        {
+          "text": "<p align='center'><b><font size='24'>Radiation</font></b></p>",
+          "html": true,
+          "type": "text"
+        },
+        {
+          "text": "Radiation is hard on the body, and on your bush. When enabled, being affected by radiation can cause the loss of your precious bush.",
+          "html": false,
+          "type": "text"
+        },
+        { "type": "spacer" },
+        {
+          "id": "bRadShed:Radiation",
+          "text": "Radiation causes hair loss",
+          "help": "When enabled, radiation causes your pubic hair to fall off. Default: Off",
+          "type": "switcher",
+          "valueOptions": { "sourceType": "ModSettingBool" }
+        },
+        {
+          "id": "iRadShedThreshold:Radiation",
+          "text": "Shedding threshold (%)",
+          "help": "10% = 100 rads. At or above this level, each growth tick randomly sheds hair instead of growing it. Capped at 95% because 100% radiation is lethal. Default: 10%",
+          "type": "slider",
+          "valueOptions": {
+            "min": 1,
+            "max": 95,
+            "step": 1,
+            "sourceType": "ModSettingInt"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Debug",
+      "content": [
+        {
+          "text": "<p align='center'><b><font size='24'>Debug</font></b></p>",
+          "html": true,
+          "type": "text"
+        },
+        {
+          "text": "Debug actions: used for debug purposes, but every option is safe to use anytime.",
+          "html": false,
+          "type": "text"
+        },
+        { "type": "spacer" },
+        {
+          "id": "bNotify:Debug",
+          "text": "Immersive notifications",
+          "help": "Shows first-person thought notifications whenever the pubic hair grows/changes, including manual changes (from this page). Default: On",
+          "type": "switcher",
+          "valueOptions": { "sourceType": "ModSettingBool" }
+        },
+        { "type": "spacer" },
+        {
+          "text": "Pubic Hair Styles",
+          "type": "section"
+        },
+        {
+          "text": "Previous Style",
+          "help": "Shorten your current pubic hair by 1 level. Stops at smooth (no pubic hair).",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "DebugPrev"
+          }
+        },
+        {
+          "text": "Next Style",
+          "help": "Grow your current pubic hair by 1 level. Stops at final style of the chosen pack (ultra-mega-giga-hairy/whatever looks the longest).",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "DebugNext"
+          }
+        },
+        {
+          "text": "Show Current Status",
+          "help": "Output current pack, style, overlay template and time until the next change. For technical/advanced usage and/or bug reporting.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "ShowStatus"
+          }
+        },
+        { "type": "spacer" },
+        {
+          "text": "Maintenance",
+          "type": "section"
+        },
+        {
+          "text": "Refresh Data",
+          "help": "Rebuild the style data and re-sync the current style. Use after updating the mod.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "RefreshData"
+          }
+        },
+        {
+          "text": "Prepare for mod removal",
+          "help": "Removes overlays applied by the mod and OneTrimmer; stops the timers. After clicking, wait for confirmation. Then save and remove the plugin.",
+          "type": "button",
+          "action": {
+            "type": "CallFunction",
+            "form": "RD_BushyBusiness.esp|800",
+            "scriptName": "BBS_MainQuest",
+            "function": "Uninstall"
           }
         }
       ]
