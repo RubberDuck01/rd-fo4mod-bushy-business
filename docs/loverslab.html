@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubber Duck's Bushy Business - LoversLab release description</title>
+<style>
+  :root {
+    --bg: #f3f4f6;
+    --paper: #ffffff;
+    --text: #1f2328;
+    --muted: #59636e;
+    --border: #d8dee4;
+    --soft: #f6f8fa;
+    --accent: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    padding: 28px 16px 56px;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 40px 48px 36px;
+    box-shadow: 0 2px 12px rgba(16, 24, 40, .06);
+  }
+  .short-desc {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    font-size: 1.02rem;
+  }
+  .banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  h1 {
+    margin: 0;
+    text-align: center;
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+  }
+  .tagline {
+    margin: 4px 0 6px;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  .meta {
+    margin: 0 0 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  h2 {
+    margin: 34px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+  h3 {
+    margin: 22px 0 6px;
+    font-size: 1.05rem;
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 6px 0 14px; padding-left: 24px; }
+  li { margin: 4px 0; }
+  code {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: .88em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  .note {
+    background: var(--soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 16px 0;
+  }
+  .page a { color: var(--accent); }
+  .crosspromo {
+    margin: 34px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-weight: 600;
+  }
+  .crosspromo a { color: var(--accent); }
+  .star {
+    display: block;
+    width: 140px;
+    height: auto;
+    margin: 24px auto 0;
+  }
+  @media (max-width: 640px) {
+    .page { padding: 26px 20px 28px; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="short-desc">Bushy Business is a standalone, configurable pubic-hair growth mod for Fallout 4. Let it grow, shave it with a fusion-powered trimmer or lose it to radiation &mdash; everything is highly configurable.</p>
+
+  <img class="banner" src="images/banner.jpg" alt="Rubber Duck's Bushy Business banner">
+  <h1>Rubber Duck's Bushy Business</h1>
+  <p class="tagline">Glory to the bush!</p>
+  <p class="meta">Version 1.0.0 &middot; Fallout 4 1.10.163 (OG) &middot; NSFW &middot; Female player character</p>
+
+  <h2>Overview</h2>
+  <p>Bushy Business is a standalone, configurable pubic-hair growth mod for Fallout 4. Let it grow over time, shave it with the Red Star Ltd. OneTrimmer, or lose it to radiation &mdash; all controlled from the MCM.</p>
+  <p>No Assimilation master is required. Two overlay packs are supported: <strong>PorcPubes</strong> and <strong>Pubes Forever</strong>.</p>
+  <p>Everything is configured through the in-game Mod Configuration Menu (MCM): growth speed, source pack, shaving options, radiation shedding and debug tools. The mod is built to be flexible &mdash; let it grow naturally, trim it whenever you like, switch source packs mid-save, or lose it all to radiation.</p>
+
+  <h3>At a glance</h3>
+  <ul>
+    <li><strong>Grow:</strong> deterministic, per-source pubic-hair growth with configurable hours per style.</li>
+    <li><strong>Shave:</strong> craft the Red Star Ltd. OneTrimmer and tidy, trim or clean-shave whenever you like.</li>
+    <li><strong>Shed:</strong> optional radiation hair loss with a configurable threshold and severity-scaled drops.</li>
+    <li><strong>Configure:</strong> Growth, Trimmer, Radiation and Debug pages in the MCM.</li>
+    <li><strong>Standalone:</strong> ESL-flagged light plugin; no Assimilation master required.</li>
+  </ul>
+
+  <h2>Description</h2>
+  <p>Your character starts smooth at step 0. Every X in-game hours, the mod advances one step through the selected source pack's fixed playlist &mdash; growth is deterministic and never random. The MCM controls the interval, the active source pack and the manual actions.</p>
+  <p>Each supported source has its own playlist: <strong>PorcPubes</strong> (three tints, 19 styles each, ordered for a natural in-game progression) and <strong>Pubes Forever</strong> (15 styles). Switching source packs maps your current progress by percentage to the nearest style, so you can change packs without losing your place.</p>
+  <p><strong>Grow Now</strong> advances one style immediately, <strong>Quick Start</strong> adopts an existing supported overlay (or picks a random style if none is found) and <strong>Reset Growth</strong> clears your current style and starts again from 0. Before applying a style, the mod clears existing overlays that use supported pubic templates &mdash; it does not touch tattoos or other overlays.</p>
+  <p>The OneTrimmer adds a craftable, rechargeable-feeling fusion-powered shaver with several trim options, while the optional radiation system lets hair loss happen naturally when you take too many rads. Everything can be tuned or disabled from the MCM.</p>
+  <p>The mod only affects the female player character.</p>
+
+  <h2>Installation instructions</h2>
+  <ol>
+    <li>Install F4SE, MCM, LooksMenu and at least one supported source plugin.</li>
+    <li>Install <code>RD_BushyBusiness_1.0.0.zip</code> with MO2 (or extract its contents into your Fallout 4 <code>Data</code> folder). The FOMOD installer includes the core files and an optional checkbox for the uncompiled <code>.psc</code> source scripts.</li>
+    <li>Enable <code>RD_BushyBusiness.esp</code>, start the game and configure the mod in the MCM.</li>
+    <li>To uninstall cleanly, use <strong>Debug &rarr; Prepare for mod removal (Uninstall)</strong>, save, then remove <code>RD_BushyBusiness.esp</code> from your load order.</li>
+  </ol>
+
+  <h3>What's included</h3>
+  <ul>
+    <li><code>RD_BushyBusiness.esp</code> &mdash; ESL-flagged light plugin (master: <code>Fallout4.esm</code> only).</li>
+    <li>Compiled Papyrus scripts, plus optional <code>.psc</code> source scripts via the FOMOD installer.</li>
+    <li>MCM configuration and defaults.</li>
+    <li>Four OneTrimmer sound clips.</li>
+  </ul>
+  <p>Not included: PorcPubes, Pubes Forever, F4SE, MCM, LooksMenu, or any other mod.</p>
+
+  <h2>Main features</h2>
+
+  <h3>Configurable growth</h3>
+  <ul>
+    <li>Starts smooth at step 0; every X in-game hours (MCM, 1&ndash;168, default 24) advances one step through the selected source's fixed playlist &mdash; no random growth.</li>
+    <li><strong>PorcPubes</strong>: Blonde, Brunette and Ginger entries, 19 styles each, in a growth order tuned from in-game screenshots.</li>
+    <li><strong>Pubes Forever</strong>: 15 styles.</li>
+    <li>Switch sources at any time: progress is mapped by percentage to the nearest style; 0% stays 0.</li>
+    <li><strong>Grow Now</strong> advances one step. <strong>Quick Start</strong> adopts a recognised existing overlay or randomises a style. <strong>Reset Growth</strong> clears the overlay and returns to step 0.</li>
+    <li>First-person flavour notifications with percentages (toggleable) and a <strong>Show Current Status</strong> popup.</li>
+    <li>Clears existing supported pubic overlays safely by template &mdash; it does not use <code>Overlays.RemoveAll</code>, so tattoos and other overlays are preserved.</li>
+  </ul>
+
+  <h3>OneTrimmer by Red Star Ltd.</h3>
+  <ul>
+    <li>New MISC item <code>(RD) OneTrimmer</code>, crafted at a chemistry station under <strong>Utility</strong> (Aluminum &times;4, Circuitry &times;4, Fiber optics &times;2, Nuclear material &times;2, Screws &times;4, Springs &times;3) or obtained through the MCM cheat.</li>
+    <li><strong>Drop it on the ground and pick it up</strong> to open the shave prompt. Choose <em>Just tidy it up</em> (-1 level), <em>Take a bit off</em> or <em>Take a lot off</em> (random amounts scaled to the selected source pack), <em>Clean shave (take it all off)</em>, or back out. Trims floor at style 1; clean shave is the only route to 0.</li>
+    <li>Trims consume fusion cells per level removed (configurable 0&ndash;5, default 1); a clean shave additionally needs 1 Cooking oil (toggleable). Cancelling costs nothing.</li>
+    <li>Configurable shaving delay (0&ndash;10 seconds, default 5), random start/end lines, and per-choice sound effects timed with the result.</li>
+  </ul>
+
+  <h3>Radiation shedding</h3>
+  <ul>
+    <li>Optional (off by default): when rads reach the configured threshold (1&ndash;95%, default 10%), growth ticks shed hair instead of growing it.</li>
+    <li>Higher radiation causes bigger drops, proportional to your current style. At smooth with high rads, you get random bald lines instead of growth.</li>
+    <li>The timer keeps running at max style while radiation is enabled, so rising rads are caught on the next tick.</li>
+  </ul>
+
+  <h3>MCM pages</h3>
+  <ul>
+    <li><strong>Growth</strong>: enable growth, source select, hours per growth (style), Grow Now, Quick Start, Reset Growth.</li>
+    <li><strong>Trimmer</strong>: (Cheat) Give OneTrimmer, fusion cells per style, cooking-oil requirement, shaving delay.</li>
+    <li><strong>Radiation</strong>: radiation causes hair loss, shedding threshold.</li>
+    <li><strong>Debug</strong>: notifications, previous/next style, Show Current Status, Refresh Data, Uninstall.</li>
+  </ul>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>Fallout 4 <strong>1.10.163 (OG)</strong></li>
+    <li>F4SE</li>
+    <li>MCM (Mod Configuration Menu)</li>
+    <li>LooksMenu</li>
+    <li>At least one supported source plugin:
+      <ul>
+        <li>PorcPubes (<code>porcPubes.esp</code>)</li>
+        <li>Pubes Forever (<code>lnrLMFO4AllInOne-PubesForeverOverlays.esl</code>)</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="note">The mod will not do anything without one of these source plugins installed and enabled. Both are supported; select the one you want in the MCM.</div>
+
+  <h2>Compatibility and notes</h2>
+  <ul>
+    <li>Female player character only.</li>
+    <li>Developed and tested on <strong>Fallout 4 1.10.163 (OG)</strong>. It may or may not work on NG/AE versions, and support is only provided for OG.</li>
+    <li>ESL-flagged light plugin with only <code>Fallout4.esm</code> as master; no extra plugin masters are required.</li>
+    <li>Existing saves: you can add the mod and use <strong>Quick Start</strong> to adopt an existing supported overlay, or <strong>Reset Growth</strong> to start clean.</li>
+    <li>Clears only supported pubic overlay templates before applying; it does not use <code>Overlays.RemoveAll</code>, so tattoos and other overlays are preserved. An external overlay using the same supported template may also be cleared.</li>
+    <li>Changing source packs or playlists can shift what a saved step means; use Reset Growth or Quick Start after updating.</li>
+    <li>Source overlay packs are not included in this download.</li>
+  </ul>
+
+  <h2>FAQ</h2>
+  <h3>Does this require Assimilation?</h3>
+  <p>No. Bushy Business is standalone and only has <code>Fallout4.esm</code> as a master; it does not need Assimilation installed.</p>
+  <h3>Does it affect NPCs or male characters?</h3>
+  <p>No &mdash; it only applies to the female player character.</p>
+  <h3>Do I need both PorcPubes and Pubes Forever?</h3>
+  <p>No. At least one supported source plugin is required; you can select or switch between available sources in the MCM.</p>
+  <h3>Will it work on Fallout 4 NG/AE?</h3>
+  <p>It was developed and tested on Fallout 4 1.10.163 (OG) only. NG/AE versions are not supported.</p>
+  <h3>How do I remove it?</h3>
+  <p>Use <strong>Debug &rarr; Prepare for mod removal (Uninstall)</strong>, save the game, then remove <code>RD_BushyBusiness.esp</code> from your load order.</p>
+  <h3>Is the OneTrimmer consumed when used?</h3>
+  <p>No. It is reusable: craft it once (or use the MCM cheat), then drop it on the ground and pick it up each time you want to shave.</p>
+
+  <h2>Changelog</h2>
+  <h3>1.0.0</h3>
+  <ul>
+    <li>Initial release: PorcPubes and Pubes Forever sources, configurable growth, OneTrimmer, radiation shedding, MCM pages and per-choice sounds.</li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>Bug reports and feedback are welcome in the comments or on GitHub: <a href="https://github.com/RubberDuck01/rd-fo4mod-bushy-business/issues">RubberDuck01/rd-fo4mod-bushy-business/issues</a>. When reporting a problem, please include the mod version, selected source pack, what happened, and a Papyrus log excerpt if available.</p>
+
+  <h2>Source code</h2>
+  <p>Source code is available on GitHub: <a href="https://github.com/RubberDuck01/rd-fo4mod-bushy-business">RubberDuck01/rd-fo4mod-bushy-business</a>.</p>
+
+  <h2>License</h2>
+  <p>Bushy Business code is released under the <a href="https://opensource.org/licenses/MIT">MIT License</a>. See the <code>LICENSE</code> file in the GitHub repository for details.</p>
+
+  <h2>Shout outs</h2>
+  <ul>
+    <li><strong>Rubber Duck</strong> &mdash; mod author.</li>
+    <li><strong>Jeffey67</strong> &mdash; Porcupine's PubicHairs. Please support the author.</li>
+    <li><strong>LunaEversor</strong> &mdash; Pubes Forever. Please support the author.</li>
+    <li><strong>Assimilation by louisthird</strong> &mdash; original inspiration and base for the OneTrimmer sound clips (<code>ElectricTrimmer16bit.wav</code>). Permission has been requested; full credit to the author(s) &mdash; the clips will be replaced if permission is not granted.</li>
+    <li>Fallout 4 and Creation Engine are trademarks/works of Bethesda Softworks / ZeniMax Media.</li>
+  </ul>
+
+  <p class="crosspromo"><a href="https://www.nexusmods.com/fallout4/mods/112897">Check out Bushy Business on Nexus</a></p>
+
+  <img class="star" src="images/red_star.png" alt="Red star">
+</main>
+</body>
+</html>

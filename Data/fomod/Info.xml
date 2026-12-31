@@ -3,6 +3,6 @@
   <Name>Rubber Duck's Bushy Business</Name>
   <Author>Rubber Duck</Author>
   <Version>1.0.0</Version>
-  <Description>Configurable pubic-hair growth mod for Fallout 4 1.10.163. Requires F4SE, MCM, LooksMenu and PorcPubes.</Description>
+  <Description>Configurable pubic-hair growth mod for Fallout 4 1.10.163. Requires F4SE, MCM, LooksMenu and at least one supported source pack (PorcPubes or Pubes Forever).</Description>
   <Website>https://github.com/RubberDuck01</Website>
 </fomod>
