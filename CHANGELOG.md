@@ -2,17 +2,17 @@
 
 All notable changes to Bushy Business are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Dates use DD/MM/YYYY.
 
 ## [Unreleased]
 
-## [1.0.1] - 2027-01-01
+## [1.0.1] - 01/01/2027
 
 ### Fixed
 
 - Automatic growth no longer stops when the selected source plugin is missing; the growth timer keeps running so enabling or installing the pack later resumes growth on the next tick (#4, PR #7).
 
-## [1.0.0] - 2026-12-31
+## [1.0.0] - 31/12/2026
 
 ### Added
 
