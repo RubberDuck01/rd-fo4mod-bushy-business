@@ -84,8 +84,7 @@ Defaults live in `Data/MCM/Config/BushyBusiness/settings.ini` under `[Growth]`, 
 
 ## Changelog
 
-- **1.0.1** — Fix automatic growth stopping when the selected source plugin is missing; the growth timer now keeps running so enabling/installing the pack later resumes growth on the next tick.
-- **1.0.0** — Initial release.
+See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Repository layout
 
@@ -142,6 +141,14 @@ python tools\rank_styles.py textures "<texture folder>" --match "Pubic_*.dds" --
 # Screenshots (labels in sorted-filename order)
 python tools\rank_styles.py screenshots "<screenshot folder>" --roi 1180 830 1360 935 --order "20,10,08,..."
 ```
+
+## Release checklist
+
+- Update `MOD_VERSION_TEXT` (and `MOD_VERSION` only when a save reconcile is needed).
+- Update `Data/fomod/Info.xml` `<Version>` and the MCM header version.
+- Build with `tools\build.ps1`, rebuild the release zip, and name it `RD_BushyBusiness_<version>.zip`.
+- Update `CHANGELOG.md` and the Changelog sections in `docs/nexus.html` / `docs/loverslab.html`.
+- Update README version/links, open and merge the PR, tag `v<version>`, and upload the new zip and release notes.
 
 ## Development notes and gotchas
 
