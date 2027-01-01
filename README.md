@@ -146,8 +146,8 @@ python tools\rank_styles.py screenshots "<screenshot folder>" --roi 1180 830 136
 
 - Update `MOD_VERSION_TEXT` (and `MOD_VERSION` only when a save reconcile is needed).
 - Update `Data/fomod/Info.xml` `<Version>` and the MCM header version.
-- Build with `tools\build.ps1`, rebuild the release zip, and name it `RD_BushyBusiness_<version>.zip`.
-- Update `CHANGELOG.md` and the Changelog sections in `docs/nexus.html` / `docs/loverslab.html`.
+- Build with `tools\build.ps1 -Release`, rebuild the release zip, and name it `RD_BushyBusiness_<version>.zip`.
+- Update `CHANGELOG.md` and both release pages (`docs/nexus.html`, `docs/loverslab.html`): changelog, version header, and installation ZIP filename.
 - Update README version/links, open and merge the PR, tag `v<version>`, and upload the new zip and release notes.
 
 ## Development notes and gotchas
