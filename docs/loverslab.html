@@ -127,7 +127,7 @@
   <img class="banner" src="images/banner.jpg" alt="Rubber Duck's Bushy Business banner">
   <h1>Rubber Duck's Bushy Business</h1>
   <p class="tagline">Glory to the bush!</p>
-  <p class="meta">Version 1.0.0 &middot; Fallout 4 1.10.163 (OG) &middot; NSFW &middot; Female player character</p>
+  <p class="meta">Version 1.0.1 &middot; Fallout 4 1.10.163 (OG) &middot; NSFW &middot; Female player character</p>
 
   <h2>Overview</h2>
   <p>Bushy Business is a standalone, configurable pubic-hair growth mod for Fallout 4. Let it grow over time, shave it with the Red Star Ltd. OneTrimmer, or lose it to radiation &mdash; all controlled from the MCM.</p>
@@ -153,7 +153,7 @@
   <h2>Installation instructions</h2>
   <ol>
     <li>Install F4SE, MCM, LooksMenu and at least one supported source plugin.</li>
-    <li>Install <code>RD_BushyBusiness_1.0.0.zip</code> with MO2 (or extract its contents into your Fallout 4 <code>Data</code> folder). The FOMOD installer includes the core files and an optional checkbox for the uncompiled <code>.psc</code> source scripts.</li>
+    <li>Install <code>RD_BushyBusiness_1.0.1.zip</code> with MO2 (or extract its contents into your Fallout 4 <code>Data</code> folder). The FOMOD installer includes the core files and an optional checkbox for the uncompiled <code>.psc</code> source scripts.</li>
     <li>Enable <code>RD_BushyBusiness.esp</code>, start the game and configure the mod in the MCM.</li>
     <li>To uninstall cleanly, use <strong>Debug &rarr; Prepare for mod removal (Uninstall)</strong>, save, then remove <code>RD_BushyBusiness.esp</code> from your load order.</li>
   </ol>
@@ -244,6 +244,10 @@
   <p>No. It is reusable: craft it once (or use the MCM cheat), then drop it on the ground and pick it up each time you want to shave.</p>
 
   <h2>Changelog</h2>
+  <h3>1.0.1</h3>
+  <ul>
+    <li>Fixed automatic growth stopping when the selected source plugin is missing; the growth timer now keeps running so installing or enabling the pack later resumes growth on the next tick.</li>
+  </ul>
   <h3>1.0.0</h3>
   <ul>
     <li>Initial release: PorcPubes and Pubes Forever sources, configurable growth, OneTrimmer, radiation shedding, MCM pages and per-choice sounds.</li>

@@ -6,7 +6,7 @@ Import Overlays
 
 Group Constants
     String Property MOD_NAME = "BushyBusiness" AutoReadOnly
-    String Property MOD_VERSION_TEXT = "1.0.0" AutoReadOnly
+    String Property MOD_VERSION_TEXT = "1.0.1" AutoReadOnly
     Int Property MOD_VERSION = 1 AutoReadOnly
     {MOD_VERSION drives the save-upgrade reconcile; MOD_VERSION_TEXT is display only.}
     Int Property GROWTH_TIMER = 1 AutoReadOnly
@@ -200,6 +200,7 @@ Function GrowthTick()
     String plugin = BBS_SourceData.Plugin(sourceIndex)
     If !Game.IsPluginInstalled(plugin)
         Notify(BBS_SourceData.Name(sourceIndex) + " is not installed")
+        StartGrowthTimer()
         Return
     EndIf
 
