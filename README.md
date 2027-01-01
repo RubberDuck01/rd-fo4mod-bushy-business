@@ -8,7 +8,7 @@ A configurable, standalone pubic-hair growth mod for **Fallout 4 1.10.163 (OG)**
 
 ## Status
 
-- Version: **1.0.0**
+- Version: **1.0.1**
 - Plugin: `RD_BushyBusiness.esp` (ESL-flagged light plugin; master `Fallout4.esm` only)
 - Game version: **Fallout 4 1.10.163 (OG)** — developed and tested on OG; NG/AE versions are not supported.
 - Sources: **PorcPubes** (Blonde / Brunette / Ginger) and **Pubes Forever**
@@ -76,11 +76,16 @@ Defaults live in `Data/MCM/Config/BushyBusiness/settings.ini` under `[Growth]`, 
 ## Installation
 
 1. Install F4SE, MCM, LooksMenu and at least one supported source plugin (PorcPubes and/or Pubes Forever).
-2. Install `RD_BushyBusiness_1.0.0.zip` with MO2 (FOMOD installer). The installer has a Welcome step and an Install step:
+2. Install `RD_BushyBusiness_1.0.1.zip` with MO2 (FOMOD installer). The installer has a Welcome step and an Install step:
    - `Install Bushy Business` (required)
    - `Also install .psc source files (for modders)` (optional, unchecked by default)
 3. Enable `RD_BushyBusiness.esp`, start the game, and configure the mod in the MCM.
 4. For a clean removal, use **Debug → Prepare for mod removal (Uninstall)**, save the game, then remove `RD_BushyBusiness.esp` from your load order.
+
+## Changelog
+
+- **1.0.1** — Fix automatic growth stopping when the selected source plugin is missing; the growth timer now keeps running so enabling/installing the pack later resumes growth on the next tick.
+- **1.0.0** — Initial release.
 
 ## Repository layout
 
@@ -141,7 +146,7 @@ python tools\rank_styles.py screenshots "<screenshot folder>" --roi 1180 830 136
 ## Development notes and gotchas
 
 - Fallout 4 **1.10.163 (OG)** only; newer NG/AE versions are unsupported.
-- `MOD_VERSION = 1` drives save-upgrade reconciliation and `MOD_VERSION_TEXT = "1.0.0"` is display-only. Keep them in sync when releasing.
+- `MOD_VERSION = 1` drives save-upgrade reconciliation; `MOD_VERSION_TEXT = "1.0.1"` is display-only. Bump `MOD_VERSION` only when a release needs a save reconcile, and always update `MOD_VERSION_TEXT` on release.
 - Changing a playlist shifts what a saved step number means; use Reset Growth or Quick Start after updating.
 - `Pubic4blond/brun/ginger` share the same 25 textures; the colour is in the `.BGEM`. `BodyHair_*` is full-body hair and is excluded.
 - The mod only affects the female player character (`ActorBase.GetSex() == 1`).
