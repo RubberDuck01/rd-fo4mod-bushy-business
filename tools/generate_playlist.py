@@ -24,13 +24,18 @@ COLOR_LABELS = [
     ("ginger", "PorcPubes (Ginger)"),
 ]
 
+
+def plugins_of(src):
+    return list(src["plugins"]) if "plugins" in src else [src["plugin"]]
+
+
 sources = []
 for key, label in COLOR_LABELS:
     prefix = porc["color_prefixes"][key]
     sources.append(
         {
             "name": label,
-            "plugin": porc["plugin"],
+            "plugins": plugins_of(porc),
             "playlist": [f"{prefix}{n}" for n in porc["growth_shortest_to_longest"]],
             # all 25 shapes per tint are known so excluded ones are cleared too
             "known": [f"{prefix}{n}" for n in porc["all_shapes"]],
@@ -40,7 +45,7 @@ for key, label in COLOR_LABELS:
 sources.append(
     {
         "name": forever["source"],
-        "plugin": forever["plugin"],
+        "plugins": plugins_of(forever),
         "playlist": forever["growth_shortest_to_longest"],
         "known": forever["known"],
     }
@@ -61,7 +66,7 @@ lines = [
     ";",
 ]
 for i, src in enumerate(sources):
-    lines.append(f"; {i}: {src['name']} - {len(src['playlist'])} steps - {src['plugin']}")
+    lines.append(f"; {i}: {src['name']} - {len(src['playlist'])} steps - {', '.join(src['plugins'])}")
 lines.append("")
 
 lines += [
@@ -80,13 +85,20 @@ lines.append("    EndIf")
 lines.append(f'    Return "{sources[-1]["name"]}"')
 lines += ["EndFunction", ""]
 
-lines.append("String Function Plugin(Int i) global")
-for i, src in enumerate(sources[:-1]):
+lines.append("String[] Function Plugins(Int i) global")
+for i, src in enumerate(sources):
     kw = "If" if i == 0 else "ElseIf"
     lines.append(f"    {kw} i == {i}")
-    lines.append(f'        Return "{src["plugin"]}"')
+    lines.append(f"        String[] p{i} = new String[{len(src['plugins'])}]")
+    for j, plugin in enumerate(src["plugins"]):
+        lines.append(f'        p{i}[{j}] = "{plugin}"')
+    lines.append(f"        Return p{i}")
 lines.append("    EndIf")
-lines.append(f'    Return "{sources[-1]["plugin"]}"')
+lines.append("")
+lines.append(f"    String[] fallback = new String[{len(sources[0]['plugins'])}]")
+for j, plugin in enumerate(sources[0]["plugins"]):
+    lines.append(f'    fallback[{j}] = "{plugin}"')
+lines.append("    Return fallback")
 lines += ["EndFunction", ""]
 
 lines.append("String[] Function Playlist(Int i) global")

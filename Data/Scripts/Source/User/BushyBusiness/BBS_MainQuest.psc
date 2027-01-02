@@ -6,7 +6,7 @@ Import Overlays
 
 Group Constants
     String Property MOD_NAME = "BushyBusiness" AutoReadOnly
-    String Property MOD_VERSION_TEXT = "1.0.1" AutoReadOnly
+    String Property MOD_VERSION_TEXT = "1.1.0" AutoReadOnly
     Int Property MOD_VERSION = 1 AutoReadOnly
     {MOD_VERSION drives the save-upgrade reconcile; MOD_VERSION_TEXT is display only.}
     Int Property GROWTH_TIMER = 1 AutoReadOnly
@@ -159,6 +159,19 @@ Function OnMCMSettingChange(String asModName, String id)
     EndIf
 EndFunction
 
+Bool Function IsSourceInstalled()
+    {True when any accepted plugin for the selected source is installed.}
+    String[] plugins = BBS_SourceData.Plugins(sourceIndex)
+    Int i = 0
+    While i < plugins.Length
+        If Game.IsPluginInstalled(plugins[i])
+            Return True
+        EndIf
+        i += 1
+    EndWhile
+    Return False
+EndFunction
+
 Function GrowNow()
     If bUninstalled || !bEnable || pendingTarget >= 0
         Return
@@ -169,8 +182,7 @@ Function GrowNow()
         Return
     EndIf
 
-    String plugin = BBS_SourceData.Plugin(sourceIndex)
-    If !Game.IsPluginInstalled(plugin)
+    If !IsSourceInstalled()
         Notify(BBS_SourceData.Name(sourceIndex) + " is not installed")
         Return
     EndIf
@@ -197,8 +209,7 @@ Function GrowthTick()
         Return
     EndIf
 
-    String plugin = BBS_SourceData.Plugin(sourceIndex)
-    If !Game.IsPluginInstalled(plugin)
+    If !IsSourceInstalled()
         Notify(BBS_SourceData.Name(sourceIndex) + " is not installed")
         StartGrowthTimer()
         Return
@@ -323,7 +334,7 @@ Function ApplyCurrentStep(Bool abNotify = True)
         Return
     EndIf
 
-    If !Game.IsPluginInstalled(BBS_SourceData.Plugin(sourceIndex))
+    If !IsSourceInstalled()
         Notify(BBS_SourceData.Name(sourceIndex) + " is not installed")
         Return
     EndIf
@@ -902,7 +913,7 @@ Function QuickStart()
         Return
     EndIf
 
-    If !Game.IsPluginInstalled(BBS_SourceData.Plugin(sourceIndex))
+    If !IsSourceInstalled()
         Notify(BBS_SourceData.Name(sourceIndex) + " is not installed")
         Return
     EndIf

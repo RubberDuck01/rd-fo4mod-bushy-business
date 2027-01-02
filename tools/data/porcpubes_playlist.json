@@ -1,6 +1,6 @@
 {
   "source": "PorcPubes",
-  "plugin": "porcPubes.esp",
+  "plugins": ["porcPubes.esp", "porcPubes.esl"],
   "color_prefixes": {
     "blonde": "Pubic4blond_",
     "brunette": "Pubic4brun_",
@@ -18,5 +18,5 @@
     "20", "10", "08", "14", "07", "13", "06", "18", "12", "11",
     "21", "22", "09", "16", "19", "04", "05", "02", "01"
   ],
-  "notes": "Pubic4blond/brun/ginger share the same 25 Pubic_* textures; colour is in the .BGEM. BodyHair_* is full-body hair and is excluded. Growth order was tuned from in-game screenshots; reference_longest_to_shortest is the original pack reference."
+  "notes": "Pubic4blond/brun/ginger share the same 25 Pubic_* textures; colour is in the .BGEM. BodyHair_* is full-body hair and is excluded. Growth order was tuned from in-game screenshots; reference_longest_to_shortest is the original pack reference. v3.0 variants: CBBE uses porcPubes.esp; CBBE ESL and Fusion Girl use porcPubes.esl; all three share identical overlay templates."
 }

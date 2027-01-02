@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 02/01/2027
+
+### Added
+
+- Support for PorcPubes v3.0 plugin variants: `porcPubes.esp` (CBBE) and `porcPubes.esl` (CBBE ESL and Fusion Girl). All three variants share the same overlay templates (#2).
+
 ## [1.0.1] - 01/01/2027
 
 ### Fixed
