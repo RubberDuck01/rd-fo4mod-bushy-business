@@ -4,9 +4,9 @@ Scriptname BBS_SourceData extends Quest
 ; tools/data/pubes_forever_playlist.json. Do not edit by hand.
 ; Re-run tools/generate_playlist.py.
 ;
-; 0: PorcPubes (Blonde) - 19 steps - porcPubes.esp
-; 1: PorcPubes (Brunette) - 19 steps - porcPubes.esp
-; 2: PorcPubes (Ginger) - 19 steps - porcPubes.esp
+; 0: PorcPubes (Blonde) - 19 steps - porcPubes.esp, porcPubes.esl
+; 1: PorcPubes (Brunette) - 19 steps - porcPubes.esp, porcPubes.esl
+; 2: PorcPubes (Ginger) - 19 steps - porcPubes.esp, porcPubes.esl
 ; 3: Pubes Forever - 15 steps - lnrLMFO4AllInOne-PubesForeverOverlays.esl
 
 Int Function Count() global
@@ -24,15 +24,32 @@ String Function Name(Int i) global
     Return "Pubes Forever"
 EndFunction
 
-String Function Plugin(Int i) global
+String[] Function Plugins(Int i) global
     If i == 0
-        Return "porcPubes.esp"
+        String[] p0 = new String[2]
+        p0[0] = "porcPubes.esp"
+        p0[1] = "porcPubes.esl"
+        Return p0
     ElseIf i == 1
-        Return "porcPubes.esp"
+        String[] p1 = new String[2]
+        p1[0] = "porcPubes.esp"
+        p1[1] = "porcPubes.esl"
+        Return p1
     ElseIf i == 2
-        Return "porcPubes.esp"
+        String[] p2 = new String[2]
+        p2[0] = "porcPubes.esp"
+        p2[1] = "porcPubes.esl"
+        Return p2
+    ElseIf i == 3
+        String[] p3 = new String[1]
+        p3[0] = "lnrLMFO4AllInOne-PubesForeverOverlays.esl"
+        Return p3
     EndIf
-    Return "lnrLMFO4AllInOne-PubesForeverOverlays.esl"
+
+    String[] fallback = new String[2]
+    fallback[0] = "porcPubes.esp"
+    fallback[1] = "porcPubes.esl"
+    Return fallback
 EndFunction
 
 String[] Function Playlist(Int i) global

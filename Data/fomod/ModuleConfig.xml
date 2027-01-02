@@ -19,7 +19,7 @@ Requirements:
 • MCM
 • LooksMenu
 • At least one supported source plugin:
-   • PorcPubes (porcPubes.esp)
+   • PorcPubes (porcPubes.esp or porcPubes.esl)
    • Pubes Forever (lnrLMFO4AllInOne-PubesForeverOverlays.esl)
 
 Both PorcPubes and Pubes Forever are supported. The mod will not do anything without one of these source plugins installed and enabled.

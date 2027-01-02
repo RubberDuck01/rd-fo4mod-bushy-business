@@ -8,7 +8,7 @@ A configurable, standalone pubic-hair growth mod for **Fallout 4 1.10.163 (OG)**
 
 ## Status
 
-- Version: **1.0.1**
+- Version: **1.1.0**
 - Plugin: `RD_BushyBusiness.esp` (ESL-flagged light plugin; master `Fallout4.esm` only)
 - Game version: **Fallout 4 1.10.163 (OG)** — developed and tested on OG; NG/AE versions are not supported.
 - Sources: **PorcPubes** (Blonde / Brunette / Ginger) and **Pubes Forever**
@@ -21,7 +21,7 @@ A configurable, standalone pubic-hair growth mod for **Fallout 4 1.10.163 (OG)**
 - MCM (Mod Configuration Menu)
 - LooksMenu
 - At least one supported source plugin:
-  - **PorcPubes** (`porcPubes.esp`)
+  - **PorcPubes** v3.0 (CBBE `porcPubes.esp`, CBBE ESL `porcPubes.esl`, or Fusion Girl `porcPubes.esl`)
   - **Pubes Forever** (`lnrLMFO4AllInOne-PubesForeverOverlays.esl`)
 
 The mod will not do anything without one of these source plugins installed and enabled.
@@ -32,7 +32,7 @@ The mod will not do anything without one of these source plugins installed and e
 
 - New game: no pubic overlay (step 0).
 - Every X in-game hours (MCM, 1–168, default 24): advance one step through the selected source's deterministic playlist. No random growth.
-- **PorcPubes** — three entries (Blonde, Brunette, Ginger), 19 styles each. Growth order (shortest → longest):
+- **PorcPubes v3.0** — CBBE (`porcPubes.esp`), CBBE ESL (`porcPubes.esl`) and Fusion Girl (`porcPubes.esl`) variants are supported (identical overlay templates). Three entries (Blonde, Brunette, Ginger), 19 styles each. Growth order (shortest → longest):
   `20, 10, 08, 14, 07, 13, 06, 18, 12, 11, 21, 22, 09, 16, 19, 04, 05, 02, 01`
   Excluded shapes: `03, 15, 17, 23, 24, 25`.
 - **Pubes Forever** — 15 styles (`AncientKane_Trimmed*`, `Classic*`, `SuperHairy*`).
@@ -76,7 +76,7 @@ Defaults live in `Data/MCM/Config/BushyBusiness/settings.ini` under `[Growth]`, 
 ## Installation
 
 1. Install F4SE, MCM, LooksMenu and at least one supported source plugin (PorcPubes and/or Pubes Forever).
-2. Install `RD_BushyBusiness_1.0.1.zip` with MO2 (FOMOD installer). The installer has a Welcome step and an Install step:
+2. Install `RD_BushyBusiness_1.1.0.zip` with MO2 (FOMOD installer). The installer has a Welcome step and an Install step:
    - `Install Bushy Business` (required)
    - `Also install .psc source files (for modders)` (optional, unchecked by default)
 3. Enable `RD_BushyBusiness.esp`, start the game, and configure the mod in the MCM.
@@ -153,7 +153,7 @@ python tools\rank_styles.py screenshots "<screenshot folder>" --roi 1180 830 136
 ## Development notes and gotchas
 
 - Fallout 4 **1.10.163 (OG)** only; newer NG/AE versions are unsupported.
-- `MOD_VERSION = 1` drives save-upgrade reconciliation; `MOD_VERSION_TEXT = "1.0.1"` is display-only. Bump `MOD_VERSION` only when a release needs a save reconcile, and always update `MOD_VERSION_TEXT` on release.
+- `MOD_VERSION = 1` drives save-upgrade reconciliation; `MOD_VERSION_TEXT = "1.1.0"` is display-only. Bump `MOD_VERSION` only when a release needs a save reconcile, and always update `MOD_VERSION_TEXT` on release.
 - Changing a playlist shifts what a saved step number means; use Reset Growth or Quick Start after updating.
 - `Pubic4blond/brun/ginger` share the same 25 textures; the colour is in the `.BGEM`. `BodyHair_*` is full-body hair and is excluded.
 - The mod only affects the female player character (`ActorBase.GetSex() == 1`).
